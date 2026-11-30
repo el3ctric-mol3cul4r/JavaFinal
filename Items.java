@@ -1,8 +1,7 @@
 /** Items abstrasct class 
  * 
  */
-abstract class Items {
-    abstract void ItemsCall();
+public class Items {
     private String name;
     private int wordLength;
     private int itemPuzzleLevel;
