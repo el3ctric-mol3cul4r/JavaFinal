@@ -5,7 +5,7 @@ public class LogicGrid extends Puzzle {
     private String[] colors;
     private String[] pets;
     private String[] clues;
-    privateString[]correctAnswers;
+    private String[] correctAnswers;
 
     protected void setSolved(boolean solved) {
         this.solved = solved;
@@ -48,6 +48,20 @@ public class LogicGrid extends Puzzle {
             clues = new String[]{"Carlos is a vampire.", "Daniel is a pescatarian.", "Sam wears white and is scared of dogs."};
             break;
         }
+
+        /* concatenate the correct answers so you can compare them later. */
+        correctAnswers = new String[3];
+        for (int i = 0; i < 3; i++) {
+            correctAnswers[i] = people[i] + "," + colors[i] + "," + pets[i];
+        }
+    }
+
+    public void displayClues() {
+        System.out.println("Here are the clues for this puzzle:");
+        /* display the clues in a bulleted list. */
+        for (String clue : clues) {
+            System.out.println("- " + clue);
+        }
     }
 
     @Override
@@ -59,7 +73,10 @@ public class LogicGrid extends Puzzle {
             return false;
         }
 
-        for (int i = 0; i < 3; i++) {
+        /* track which answers have been matched in a boolean list */
+        boolean[] matched = new boolean[3];
+
+        for (int i = 0; i < guesses.length; i++) {
             /* separate the guessed name, color, and pet in each set. */
             String[] attributes = guesses[i].split(",");
             /* if an attribute is missing in a set, return false. */
@@ -69,23 +86,28 @@ public class LogicGrid extends Puzzle {
             }
 
             /* remove spaces around each attribute */
-            String guessedName = attributes[0].trim();
-            String guessedColor = attributes[1].trim();
-            String guessedPet = attributes[2].trim();
+            String guessedAnswer = attributes[0].trim() + "," + attributes[1].trim() + "," + attributes[2].trim();
+            boolean found = false;
 
             /* check the three attributes and ignore uppercase. Return false if they do not equal. */
-            if (!guessedName.equalsIgnoreCase(people[i]) ||
-                !guessedColor.equalsIgnoreCase(colors[i]) ||
-                !guessedPet.equalsIgnoreCase(pets[i])) {
+            for (int j = 0; j < correctAnswers.length; j++) {
+                if (!matched[j] && guessedAnswer.equalsIgnoreCase(correctAnswers[j])) {
+                    matched[j] = true;
+                    found = true;
+                    break;
+                }
+            }
 
+            if (!found) {
+                setSolved(false);
                 return false;
             }
         }
 
-    /* if all attributes match, return true. */
-        setSolved(true);
-        return true;
+        /* if all attributes match, return true. */
+            setSolved(true);
+            return true;
     }
 }
 
-/* add the condition that lets the player try again if they mess up. also, add the hints in the instructions somewhere. */
+/* add the condition that lets the player try again if they mess up in gamerunner. */
