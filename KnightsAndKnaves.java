@@ -4,13 +4,27 @@ followed the course AI Use Policy and is documented in our code. The work submit
 our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, Alex Frieders, Alex Kaulfuss
 12/1/26
 */
-import java.util.Scanner;
-
+/**
+ * Knights and Knaves: extends puzzle class
+ * @author Alex Kaulfuss
+ */
 public class KnightsAndKnaves extends Puzzle {
     private final String[] characterNames = {"Carl", "John", "Sam"};
-    //This says that Carl is a Knave, John is a Knight, and Sam is a Knave. 
+    // Carl is a Knave, John is a Knight, and Sam is a Knave. 
     private final boolean[] isKnightSolutions = {false, true, false};
-    private final boolean[] userGuesses = new boolean[3];
+
+    public KnightsAndKnaves() {
+        super("Knights and Knaves", "Determine who is a knight and who is a knave.");
+    }
+
+    @Override 
+public Boolean checkAnswer(String answer) {
+    if (answer == null) {
+        return false;
+    }
+    
+    String normalizedAnswer = answer.replaceAll("[\\s,]", "").toLowerCase();
+    String expected = "knaveknightknave";
+    return normalizedAnswer.equals(expected);
 }
-
-
+        }
