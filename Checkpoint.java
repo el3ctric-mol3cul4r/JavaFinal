@@ -3,46 +3,32 @@ import java.io.FileWriter;
 import java.util.Scanner;
 
 public class Checkpoint {
-    public static void main(String[] args) {
+    public static void checkUser(String userName) {
         File file = new File("users.txt");
+        boolean alreadyExists = false;
 
-        while (true) {
-            String userName = GameRunner.getUserName();
-
-            if (userName.equalsIgnoreCase("quit")) {
-                break;
-            }
-
-            // 1. Check if userName already exists in users.txt
-            boolean alreadyExists = false;
+        try {
             if (file.exists()) {
-                try {
-                    Scanner sc = new Scanner(file);
-                    while (sc.hasNextLine()) {
-                        if (sc.nextLine().equalsIgnoreCase(userName)) {
-                            alreadyExists = true;
-                            break;
-                        }
+                Scanner scanner = new Scanner(file);
+                while (scanner.hasNextLine()) {
+                    if (scanner.nextLine().equalsIgnoreCase(userName)) {
+                        alreadyExists = true;
+                        break;
                     }
-                    sc.close();
-                } catch (Exception e) {
-                    System.out.println("An error occurred: " + e.getMessage());
                 }
+                scanner.close();
             }
 
-            // 2. Append userName if it is new
             if (alreadyExists) {
-                System.out.println("User '" + userName + "' already exists.");
+                System.out.println("User '" + userName + "' already exists in users.txt.");
             } else {
-                try {
-                    FileWriter writer = new FileWriter(file, true);
-                    writer.write(userName + "\n");
-                    writer.close();
-                    System.out.println("Saved user: " + userName);
-                } catch (Exception e) {
-                    System.out.println("An error occurred: " + e.getMessage());
-                }
+                FileWriter writer = new FileWriter(file, true);
+                writer.write(userName + "\n");
+                writer.close();
+                System.out.println("Saved user: " + userName);
             }
+        } catch (Exception e) {
+            System.out.println("An error occurred: " + e.getMessage());
         }
     }
 }
