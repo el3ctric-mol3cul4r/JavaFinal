@@ -23,7 +23,7 @@ public class Numberchecker {
         After they guess the number, they will be congratulated and shown their attempt count.
         Once teh game is complete, the user will be taken back to GameRunner to attempt the next puzzle. */
         Random random = new Random();
-        int fourDigitNumber = random.nextInt(10000); // Generate a random 4-digit number
+        int fourDigitNumber = random.nextInt(9000) + 1000; // Generate a random 4-digit number
         Scanner scanner = new Scanner(System.in);
         int userGuess = 0;
         int attempts = 0;
