@@ -6,7 +6,7 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 */
 
 /** Items abstrasct class 
- * 
+ * Author: Treyvon Pearson
  */
 public class Items {
     private String name;
@@ -15,6 +15,10 @@ public class Items {
     public Items(String name, int wordLength) {
         this.name = name;
         this.wordLength = wordLength;
+    /** return the item name
+     * @return String - return the item name
+     * 
+     */
     }
     public String getName() {
         return name; 
