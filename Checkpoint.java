@@ -4,6 +4,11 @@ followed the course AI Use Policy and is documented in our code. The work submit
 our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, Alex Frieders, Alex Kaulfuss
 12/1/26
 */
+
+/**
+ * Puzzle: Abstract class that holds common attributes/methods of puzzles. Cannot be instantiated on its own.
+ * @author Alex Frieders
+ */
 import java.io.File;
 import java.io.FileWriter;
 import java.util.Scanner;
