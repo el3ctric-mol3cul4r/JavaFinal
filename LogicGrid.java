@@ -1,4 +1,4 @@
-public class LogicGridPuzzle extends Puzzle {
+public class LogicGrid extends Puzzle {
 
     /* these are all in the correct order. */
     private String[] people = {"David", "Lucy", "Rebecca"};
@@ -11,7 +11,7 @@ public class LogicGridPuzzle extends Puzzle {
         this.solved = solved;
     }
 
-    public LogicGridPuzzle(String name, String instructions) {
+    public LogicGrid(String name, String instructions) {
         super(name, instructions);
     }
 
