@@ -5,7 +5,7 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 12/1/26
 */
 
-/** Items abstrasct class 
+/** Items abstract class 
  * Author: Treyvon Pearson
  */
 public class Items {
