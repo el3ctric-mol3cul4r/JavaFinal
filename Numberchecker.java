@@ -19,9 +19,9 @@ import java.util.Scanner;
 public class Numberchecker {
     public static void main(String[] args) {
         /* In this puzzle, the user must guess a randomly generated 4-digit number.
-        After every guess, the user will be told if the number is higher or lower.
+        After every guess, the user will be told if the number is in the correct place, correct in the wrong position, or incorrect.
         After they guess the number, they will be congratulated and shown their attempt count.
-        Once teh game is complete, the user will be taken back to GameRunner to attempt the next puzzle. */
+        Once the game is complete, the user will be taken back to GameRunner to attempt the next puzzle. */
         Random random = new Random();
         int fourDigitNumber = random.nextInt(9000) + 1000; // Generate a random 4-digit number
         String fourDigitString = Integer.toString(fourDigitNumber);
