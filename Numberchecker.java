@@ -1,3 +1,6 @@
+// NOTE FOR LATER: IF YOU WANT TO CALL THE NUMBER CHECKER PUZZLE, YOU CAN CALL IT LIKE THIS: Numberchecker.main();
+// also if any problems happen check sc.close() at the bottom it might be causing problems with the scanner in GameRunner.java. If so, just comment it out and it should work fine.
+
 /* Academic Pledge
 Our group has only used resources indicated below that are allowable. Any use of AI
 followed the course AI Use Policy and is documented in our code. The work submitted is
@@ -15,6 +18,10 @@ import java.util.Scanner;
 
 public class Numberchecker {
     public static void main(String[] args) {
+        /* In this puzzle, the user must guess a randomly generated 4-digit number.
+        After every guess, the user will be told if the number is higher or lower.
+        After they guess the number, they will be congratulated and shown their attempt count.
+        Once teh game is complete, the user will be taken back to GameRunner to attempt the next puzzle. */
         Random random = new Random();
         int fourDigitNumber = random.nextInt(10000); // Generate a random 4-digit number
         Scanner scanner = new Scanner(System.in);
