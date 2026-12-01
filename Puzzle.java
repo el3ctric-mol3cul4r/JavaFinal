@@ -15,7 +15,7 @@ public abstract class Puzzle {
     private Boolean solved;
 
     /**
-     * 
+     * The class constructor. Assigns a name, instructions, and a solved status.
      * @author Charlie Sanchez
      */
     public Puzzle(String name, String instructions) {
@@ -24,17 +24,37 @@ public abstract class Puzzle {
         this.solved = false;
     }
 
-    /* each subclass overwrites this as needed */
+    /**
+     * Each subclass will overwrite this method with their own way of checking the puzzle.
+     * @param answer (String) - Represents the answer for that puzzle.
+     * @return Boolean - Assigns a different value to solved. 
+     * @author Charlie Sanchez
+     */
     public abstract Boolean checkAnswer(String answer);
 
+    /**
+     * Returns whether or not the puzzle is solved.
+     * @return Boolean - Returns true or false.
+     * @author Charlie Sanchez
+     */
     public Boolean isSolved() {
         return solved;
     }
 
+    /**
+     * Returns the puzzle's name.
+     * @return String - returns the name.
+     * @author Charlie Sanchez
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the puzzle's instructions.
+     * @return String - returns text.
+     * @author Charlie Sanchez
+     */
     public String getInstructions() {
         return instructions;
     }
