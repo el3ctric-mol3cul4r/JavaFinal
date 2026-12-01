@@ -5,6 +5,9 @@ public class GameRunner {
 
     public static void main(String[] args) {
         System.out.println("Welcome to the Game! This is an escape room game where you will solve puzzles to escape.");
+        /* Prompt the user for their username using the getUserName() method,
+        which is listed further down in the file. If the user types 'quit', the game will exit.
+        Anything else will be treated as a valid username, and then is passed to the Checkpoint class. */
         String userName = getUserName();
         if (userName.equalsIgnoreCase("quit")) {
             return;
