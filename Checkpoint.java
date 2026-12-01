@@ -10,6 +10,9 @@ import java.util.Scanner;
 
 public class Checkpoint {
     public static void checkUser(String userName) {
+        /* The CheckUser method checks if a user already exists in the users.txt file.
+        It receives the username as a parameter from the GameRunner class, and then
+        runs a series of operations to verify the user's existence, or nonexistence.*/
         File file = new File("users.txt");
         boolean alreadyExists = false;
 
