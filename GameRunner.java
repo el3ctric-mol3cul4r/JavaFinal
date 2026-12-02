@@ -8,23 +8,40 @@ import java.util.Scanner;
 
 public class GameRunner {
     static Scanner sc = new Scanner(System.in);
+    static final int runTime = 15 * 60;
+    static final int totalPuzzles = 5;
+    static int checkpoint = 0;
+    static final String escapeCode = 63574;
+    static String userName;
 
     public static void main(String[] args) {
-        System.out.println("Welcome to the Game! This is an escape room game where you will solve puzzles to escape.");
-        /* Prompt the user for their username using the getUserName() method,
-        which is listed further down in the file. If the user types 'quit', the game will exit.
-        Anything else will be treated as a valid username, and then is passed to the Checkpoint class. */
-        String userName = getUserName();
-        if (userName.equalsIgnoreCase("quit")) {
-            return;
+        System.out.println("Welcome to the Murderous Puzzles Escape Room. What is your name?");
+        /* put in the stuff checking for a user here */
+        boolean Playing = true; 
+
+        while(Playing) {
+            System.out.println("Main menu");
+            System.out.println("1. Start New Game");
+            System.out.println("2. Continue Game");
+            System.out.println("3. Quit Game")
+            
+            System.out.print("Choose a menu option: ");
+            String menuChoice = sc.nextLine.trim();
+
+            switch(menuChoice) {
+                case "1": 
+                    checkpoint = 0;
+                    startGame();
+                    break;
+                case "2": 
+                    /* get checkpoint from checkpoint class */
+                    startGame();
+                    break;
+                case "3": 
+                    System.out.print("Hope to see you sometime soon.")
+                    Playing = false;
+                    break;
+            }
         }
-
-        Checkpoint.checkUser(userName);
-        System.out.println("Hello, " + userName + "!");
-    }
-
-    public static String getUserName() {
-        System.out.print("Enter your username, or type 'quit' to exit: ");
-        return sc.nextLine().trim();
     }
 }
