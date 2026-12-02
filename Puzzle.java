@@ -12,7 +12,7 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 public abstract class Puzzle {
     private String name;
     private String instructions;
-    private Boolean solved;
+    protected Boolean solved;
 
     /**
      * The class constructor. Assigns a name, instructions, and a solved status.
