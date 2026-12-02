@@ -1,3 +1,6 @@
+
+import java.util.ArrayList;
+
 /* Academic Pledge
 Our group has only used resources indicated below that are allowable. Any use of AI
 followed the course AI Use Policy and is documented in our code. The work submitted is
@@ -12,6 +15,7 @@ public class Items {
     private String name;
     private int wordLength;
     private int itemPuzzleLevel;
+    public ArrayList<String> gottenItems;
     public Items(String name, int wordLength) {
         this.name = name;
         this.wordLength = wordLength;
