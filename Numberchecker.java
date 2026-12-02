@@ -1,6 +1,3 @@
-// NOTE FOR LATER: IF YOU WANT TO CALL THE NUMBER CHECKER PUZZLE, YOU CAN CALL IT LIKE THIS: Numberchecker.main();
-// also if any problems happen check sc.close() at the bottom it might be causing problems with the scanner in GameRunner.java. If so, just comment it out and it should work fine.
-
 /* Academic Pledge
 Our group has only used resources indicated below that are allowable. Any use of AI
 followed the course AI Use Policy and is documented in our code. The work submitted is
@@ -13,11 +10,16 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
  * @author Alex Frieders
  */
 
+import java.io.IOException;
 import java.util.Random;
 import java.util.Scanner;
 
 public class Numberchecker {
     public static void main(String[] args) {
+        GameRunner.main(args);
+    }
+
+    public static void play(String userName, Scanner scanner) throws IOException {
         /* In this puzzle, the user must guess a randomly generated 4-digit number.
         After every guess, the user will be told if the number is in the correct place, correct in the wrong position, or incorrect.
         After they guess the number, they will be congratulated and shown their attempt count.
@@ -25,7 +27,6 @@ public class Numberchecker {
         Random random = new Random();
         int fourDigitNumber = random.nextInt(9000) + 1000; // Generate a random 4-digit number
         String fourDigitString = Integer.toString(fourDigitNumber);
-        Scanner scanner = new Scanner(System.in);
         String userGuess = "";
         int attempts = 0;
 
@@ -38,17 +39,30 @@ public class Numberchecker {
             userGuess = scanner.nextLine();
             attempts++;
 
+            StringBuilder remainingDigits = new StringBuilder(fourDigitString);
             for (int i = 0; i < 4; i++) {
                 if (userGuess.charAt(i) == fourDigitString.charAt(i)) {
-                    System.out.print("[" + userGuess.charAt(i) + "] "); // Correct position
-                } else if (fourDigitString.indexOf(userGuess.charAt(i)) != -1) {
-                    System.out.print("(" + userGuess.charAt(i) + ") "); // Correct number, wrong position
+                    remainingDigits.setCharAt(i, ' ');
+                }
+            }
+
+            for (int i = 0; i < 4; i++) {
+                char guessedDigit = userGuess.charAt(i);
+                if (guessedDigit == fourDigitString.charAt(i)) {
+                    System.out.print("[" + guessedDigit + "] "); // Correct number in the correct position
                 } else {
-                    System.out.print(userGuess.charAt(i) + " "); // Incorrect number
+                    int matchingIndex = remainingDigits.indexOf(String.valueOf(guessedDigit));
+                    if (matchingIndex >= 0) {
+                        System.out.print("(" + guessedDigit + ") "); // Correct number in the wrong position
+                        remainingDigits.setCharAt(matchingIndex, ' ');
+                    } else {
+                        System.out.print(guessedDigit + " "); // Incorrect number
+                    }
                 }
             }
         }
         System.out.println("\nCongratulations! You've guessed the number " + fourDigitString + " in " + attempts + " attempts.");
-        scanner.close();
+        Checkpoint.saveProgress(userName, 1);
+        System.out.println("Saved progress for " + userName + ".");
     }
 }

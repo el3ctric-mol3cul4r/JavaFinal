@@ -4,6 +4,7 @@ followed the course AI Use Policy and is documented in our code. The work submit
 our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, Alex Frieders, Alex Kaulfuss
 12/1/26
 */
+import java.io.IOException;
 import java.util.Scanner;
 
 public class GameRunner {
@@ -21,6 +22,11 @@ public class GameRunner {
 
         Checkpoint.checkUser(userName);
         System.out.println("Hello, " + userName + "!");
+        try {
+            Numberchecker.play(userName, sc);
+        } catch (IOException e) {
+            System.err.println("Could not save completed game data: " + e.getMessage());
+        }
     }
 
     public static String getUserName() {

@@ -11,6 +11,9 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
  */
 import java.io.File;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Checkpoint {
@@ -25,7 +28,10 @@ public class Checkpoint {
             if (file.exists()) {
                 Scanner scanner = new Scanner(file);
                 while (scanner.hasNextLine()) {
-                    if (scanner.nextLine().equalsIgnoreCase(userName)) {
+                    String line = scanner.nextLine();
+                    int separator = line.indexOf('\t');
+                    String savedUserName = separator >= 0 ? line.substring(0, separator) : line;
+                    if (savedUserName.equalsIgnoreCase(userName)) {
                         alreadyExists = true;
                         break;
                     }
@@ -43,6 +49,40 @@ public class Checkpoint {
             }
         } catch (Exception e) {
             System.out.println("An error occurred: " + e.getMessage());
+        }
+    }
+
+    public static void saveProgress(String userName, int progress) throws IOException {
+        File file = new File("users.txt");
+        List<String> lines = new ArrayList<>();
+        boolean userFound = false;
+
+        if (file.exists()) {
+            try (Scanner scanner = new Scanner(file)) {
+                while (scanner.hasNextLine()) {
+                    String line = scanner.nextLine();
+                    int separator = line.indexOf('\t');
+                    String savedUserName = separator >= 0 ? line.substring(0, separator) : line;
+                    if (savedUserName.equalsIgnoreCase(userName)) {
+                        if (!userFound) {
+                            lines.add(savedUserName + "\t" + progress);
+                            userFound = true;
+                        }
+                    } else {
+                        lines.add(line);
+                    }
+                }
+            }
+        }
+
+        if (!userFound) {
+            lines.add(userName + "\t" + progress);
+        }
+
+        try (FileWriter writer = new FileWriter(file, false)) {
+            for (String line : lines) {
+                writer.write(line + System.lineSeparator());
+            }
         }
     }
 }
