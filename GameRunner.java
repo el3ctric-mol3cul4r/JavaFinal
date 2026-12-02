@@ -30,10 +30,10 @@ public class GameRunner {
             System.out.println("Main menu");
             System.out.println("1. Start New Game");
             System.out.println("2. Continue Game");
-            System.out.println("3. Quit Game")
+            System.out.println("3. Quit Game");
             
             System.out.print("Choose a menu option: ");
-            String menuChoice = sc.nextLine.trim();
+            String menuChoice = sc.nextLine().trim();
 
             switch(menuChoice) {
                 case "1": 
@@ -54,8 +54,8 @@ public class GameRunner {
         }
 
         public static String getUserName() {
-            System.out.print("Enter your username, or type 'quit' to exit: ");
-            return sc.nextLine().trim;
+            System.out.println("Enter your username, or type 'quit' to exit: ");
+            return sc.nextLine().trim();
         }
 
         public static void startGame() {
@@ -109,6 +109,7 @@ public class GameRunner {
             enterEscapeCode();
 
         }
+
 
         public static boolean timeIsUp() {
             long elapsed = (System.currentTimeMillis() - startTime)/ 1000;
