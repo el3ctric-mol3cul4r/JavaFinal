@@ -8,20 +8,65 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
  * Hangman: extends puzzle class
  * @author Alex Kaulfuss
  */
+//AI (gemini) was used for minor logic and debugging
+import java.util.Arrays;
 
 public class Hangman extends Puzzle {
+    private String correctAnswer = "puzzling";
+    private int numOfGuesses = 6;
+    private char[] wordState;
+
     public Hangman() {
         super("Hangman", "Find the hidden word... before your little friend dies!");
+        
+        // Initializing wordState inside the constructor
+        this.wordState = new char[correctAnswer.length()];
+        Arrays.fill(this.wordState, '_');
     }
- @Override 
-public Boolean checkAnswer(String answer) {
-    if (answer == null) {
+
+    @Override 
+    public Boolean checkAnswer(String answer) {
+        if (answer == null || answer.isEmpty()) {
+            return false;
+        }
+
+        String normalized = answer.replaceAll("[\\s,]", "").toLowerCase();
+
+        //User guessed the entire word
+        if (normalized.equals(correctAnswer)) {
+            this.solved = true; 
+            return true;
+        }
+
+        //User guessed a single letter
+        if (normalized.length() == 1) {
+            char guessedChar = normalized.charAt(0);
+            boolean found = false;
+
+            for (int i = 0; i < correctAnswer.length(); i++) {
+                if (correctAnswer.charAt(i) == guessedChar) {
+                    wordState[i] = guessedChar;
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                numOfGuesses--;
+            }
+
+            return found; // Returns true if the letter was in the word
+        }
+
+        // Incorrect full-word guess
+        numOfGuesses--;
         return false;
     }
-    
-    String normalizedAnswer = answer.replaceAll("[\\s,]", "").toLowerCase();
-    String expected = "knaveknightknave";
-    return normalizedAnswer.equals(expected);
-}
 
-    
+    public char[] getWordState() {
+        return wordState;
+    }
+
+    public int getNumOfGuesses() {
+        return numOfGuesses;
+    }
+}
