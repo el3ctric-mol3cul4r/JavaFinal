@@ -11,7 +11,7 @@ public class GameRunner {
     static Scanner sc = new Scanner(System.in);
     static final int totalPuzzles = 5;
     static int checkpoint = 0;
-    static final String escapeCode = 63574;
+    static final String escapeCode = "73574";
     static String userName;
     /**
      * Creates and displays a 15-minute timer.
@@ -72,9 +72,70 @@ public class GameRunner {
 
             switch(i) {
                 case 0: 
-                    solved
+                    NumberChecker numberChecker = new NumberChecker();
+                    solved = GameHelper.runPuzzle(numberChecker);
+                    break;
+                case 1: 
+                    Hangman hangman = new Hangman();
+                    solved = GameHelper.runPuzzle(hangman);
+                    break;
+                case 2: 
+                    LogicGrid logicGrid = new LogicGrid();
+                    solved = GameHelper.runPuzzle(logicGrid);
+                    break;
+                case 3: 
+                    Mathmatics mathematics = new Mathmatics();
+                    solved = GameHelper.runPuzzle(mathematics);
+                    break;
+                case 4: 
+                    KnightsAndKnaves knaves = new KnightsAndKnaves();
+                    solved = GameHelper.runPuzzle(knaves);
+                    break;
+                }
+            
+            if (!solved) {
+                gameOver();
+                return;
             }
+
+            checkpoint = i + 1;
+            /* save progress method here */
+
+            System.out.println("You unlocked an item!");
+            /* code to give item here */
+
             }
+
+            enterEscapeCode();
+
+        }
+
+        public static boolean timeIsUp() {
+            long elapsed = (System.currentTimeMillis() - startTime)/ 1000;
+            return elapsed >= runTime;
+        }
+
+        public static void enterEscapeCode() {
+            System.out.println("\nYou have completed all five pyzzles.");
+            System.out.println("Enter the five-digit code to escape. ");
+
+            while(!timeIsUp()) {
+                System.out.print("Escape code ");
+                String guess = sc.nextLine.trim();
+
+                if (guess.equals(escapeCode)) {
+                    System.out.println("Congrats, you have escaped!");
+                    return;
+                } else {
+                    System.out.println("Sorry, that is incorrect. Try again.");
+                }
+            }
+
+            gameOver();
+        }
+
+        public static void gameOver() {
+            System.out.println("You failed to escape. Good luck making it out alive.");
         }
     }
 }

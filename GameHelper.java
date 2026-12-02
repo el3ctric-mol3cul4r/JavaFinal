@@ -1,9 +1,31 @@
 public class GameHelper {
-    public static void displayCorrect() {
-        System.out.println("Congrats, you are correct!")
+    /**
+     * Generic function that runs a puzzle.
+     * @author Charlie Sanchez, GPT-6
+     * Chat-GPT helped me with the logic and flow of this function.
+     */
+    public static boolean runPuzzle(Puzzle puzzle) {
+
+    puzzle.getInstructions();
+
+    while (!puzzle.isSolved()) {
+
+        if (GameRunner.timeIsUp()) {
+            return false;
+        }
+
+        System.out.print("Enter your answer: ");
+        String answer = sc.nextLine().trim();
+
+        boolean correct = puzzle.checkAnswer(answer);
+
+        if (correct) {
+            System.out.println("Correct! Puzzle solved!");
+        } else {
+            System.out.println("Incorrect. Try again!");
+        }
     }
 
-    public static void displayIncorrect() {
-        System.out.println("Sorry, that is not correct. Try again.")
-    }
+    return true;
+}
 }
