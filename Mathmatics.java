@@ -2,13 +2,18 @@ import java.util.ArrayList;
 import java.util.Random;
 /**
  * Mathmatics class is a subclass of Puzzle and it handles the specific puzzle of mathmatics
+ * Author: Treyvon Pearson
  */
 public class Mathmatics extends Puzzle {
     private ArrayList<String> questionList = new ArrayList<>();
     private ArrayList<String> answerList = new ArrayList<>();
     private Random rNumber = new Random();
     private int currentQuestion = 0;
-    
+    private int correctMathAnswers = 0;
+    /** Mathmatics constructor 
+     * @param name the name of the item - String
+     * @param instuctions the instructions of the puzzle - String
+     */
     public Mathmatics(String name, String instructions) {
         super(name, instructions);
         questionList.add("What is 4 * 4");
@@ -17,6 +22,16 @@ public class Mathmatics extends Puzzle {
         answerList.add("12");
         questionList.add("What is 3 * 6");
         answerList.add("18");
+        questionList.add("What is 5 + 4");
+        answerList.add("9");
+        questionList.add("What is 26 + 13 ");
+        answerList.add("39");
+        questionList.add("What is 12 * 3");
+        answerList.add("36");
+        questionList.add("What is 9  + 3");
+        answerList.add("12");
+        questionList.add("What is 19 + 11");
+        answerList.add("30");
     }
     /** getRandomQuestion gets a random question with random number
      * @return returns the random question according ot the question index
@@ -32,8 +47,12 @@ public class Mathmatics extends Puzzle {
     @Override
     public Boolean checkAnswer(String answer) {
         if (currentQuestion < answerList.size()) {
-        boolean correct = answer.trim().equals(answerList.get(currentQuestion));
-        return correct;
+            if (answer.trim().equals(answerList.get(currentQuestion))) {
+                correctMathAnswers++;
+            }
+        if (correctMathAnswers == answerList.size()) {
+            return true;
+        }
         }
         return false;
     }
