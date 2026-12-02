@@ -8,11 +8,17 @@ import java.util.Scanner;
 
 public class GameRunner {
     static Scanner sc = new Scanner(System.in);
-    static final int runTime = 15 * 60;
     static final int totalPuzzles = 5;
     static int checkpoint = 0;
     static final String escapeCode = 63574;
     static String userName;
+    /**
+     * Creates and displays a 15-minute timer.
+     * @author Charlie Sanchez, GPT-6
+     * Chat-GPT helped me with the timer that starts and runs during the game. 
+     */
+    static final int runTime = 15 * 60;
+    static long startTime;
 
     public static void main(String[] args) {
         System.out.println("Welcome to the Murderous Puzzles Escape Room. What is your name?");
@@ -38,9 +44,35 @@ public class GameRunner {
                     startGame();
                     break;
                 case "3": 
-                    System.out.print("Hope to see you sometime soon.")
+                    System.out.println("Hope to see you sometime soon.");
                     Playing = false;
                     break;
+                default:
+                    System.out.println("Not an option, try again.");
+            }
+        }
+
+        public static String getUserName() {
+            System.out.print("Enter your username, or type 'quit' to exit: ");
+            return sc.nextLine().trim;
+        }
+
+        public static void startGame() {
+            System.out.println("The escape room starts now!");
+            startTime = System.currentTimeMillis();
+
+            for (int i = checkpoint; i < totalPuzzles; i++) {
+                if (timeIsUp()) {
+                    gameOver();
+                    return;
+                }
+
+            boolean solved = false;
+
+            switch(i) {
+                case 0: 
+                    solved
+            }
             }
         }
     }
