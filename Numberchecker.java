@@ -24,19 +24,70 @@ public class NumberChecker extends Puzzle {
         fourDigitNumber = Integer.toString(random.nextInt(9000) + 1000);
     }
 
+    /**
+     * Checks the numbers in a wordle-style game.
+     * @author GPT-6
+     * Chat-GPT helped improve the original function.
+     */
     @Override
     public Boolean checkAnswer(String answer) {
+
         if (answer == null) {
             return false;
         }
 
-        String normalizedAnswer = answer.trim();
-        if (!normalizedAnswer.matches("\\d{4}")) {
+        String guess = answer.trim();
+
+        if (!guess.matches("\\d{4}")) {
+            System.out.println("Please enter a four-digit number.");
             return false;
         }
 
-        solved = normalizedAnswer.equals(fourDigitNumber);
-        return solved;
+        if (guess.equals(fourDigitNumber)) {
+            solved = true;
+            System.out.println("Congratulations! You guessed the number!");
+            return true;
+        }
+
+        // Wordle-style feedback
+        StringBuilder remainingDigits =
+            new StringBuilder(fourDigitNumber);
+
+        // Remove digits already in the correct position
+        for (int i = 0; i < 4; i++) {
+            if (guess.charAt(i) == fourDigitNumber.charAt(i)) {
+                remainingDigits.setCharAt(i, ' ');
+            }
+        }
+
+        // Display feedback
+        for (int i = 0; i < 4; i++) {
+
+            char guessedDigit = guess.charAt(i);
+
+            if (guessedDigit == fourDigitNumber.charAt(i)) {
+
+                System.out.print("[" + guessedDigit + "] ");
+
+            } else {
+
+                int matchingIndex =
+                    remainingDigits.indexOf(
+                        String.valueOf(guessedDigit)
+                    );
+
+                if (matchingIndex >= 0) {
+                    System.out.print("(" + guessedDigit + ") ");
+                    remainingDigits.setCharAt(matchingIndex, ' ');
+                } else {
+                    System.out.print(guessedDigit + " ");
+                }
+            }
+        }
+
+        System.out.println();
+
+        return false;
     }
 
     public static void main(String[] args) {

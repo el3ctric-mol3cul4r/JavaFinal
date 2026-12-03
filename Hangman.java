@@ -69,4 +69,17 @@ public class Hangman extends Puzzle {
     public int getNumOfGuesses() {
         return numOfGuesses;
     }
+
+    /* prints the progress towards the word. */
+    @Override
+    public void displayProgress() {
+        System.out.print("Word: ");
+
+        for (char letter : wordState) {
+            System.out.print(letter + " ");
+        }
+
+        System.out.println();
+        System.out.println("Guesses remaining: " + numOfGuesses);
+    }
 }

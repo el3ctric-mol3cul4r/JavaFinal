@@ -58,4 +58,8 @@ public abstract class Puzzle {
     public String getInstructions() {
         return instructions;
     }
+
+    public void displayProgress() {
+    /* nothing to display unless passed */
+    }
 }

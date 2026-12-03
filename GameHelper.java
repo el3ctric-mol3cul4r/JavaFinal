@@ -6,26 +6,27 @@ public class GameHelper {
      */
     public static boolean runPuzzle(Puzzle puzzle) {
 
-    puzzle.getInstructions();
+        System.out.println("\n" + puzzle.getName());
+        System.out.println(puzzle.getInstructions());
 
-    while (!puzzle.isSolved()) {
+        while (!puzzle.isSolved()) {
 
-        if (GameRunner.timeIsUp()) {
-            return false;
+            if (GameRunner.timeIsUp()) {
+                return false;
+            }
+
+            System.out.print("Enter your answer: ");
+            String answer = GameRunner.sc.nextLine().trim();
+
+            boolean correct = puzzle.checkAnswer(answer);
+
+            if (correct) {
+                System.out.println("Correct! Puzzle solved!");
+            } else {
+                System.out.println("Incorrect. Try again!");
+            }
         }
 
-        System.out.print("Enter your answer: ");
-        String answer = GameRunner.sc.nextLine().trim();
-
-        boolean correct = puzzle.checkAnswer(answer);
-
-        if (correct) {
-            System.out.println("Correct! Puzzle solved!");
-        } else {
-            System.out.println("Incorrect. Try again!");
-        }
+        return true;
     }
-
-    return true;
-}
 }
