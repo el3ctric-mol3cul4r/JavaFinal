@@ -14,13 +14,17 @@ public class KnightsAndKnaves extends Puzzle {
     }
 
     @Override 
-public Boolean checkAnswer(String answer) {
-    if (answer == null) {
+    public Boolean checkAnswer(String answer) {
+        if (answer == null) {
+            return false;
+        }
+
+        String normalizedAnswer = answer.replaceAll("[\\s,]", "").toLowerCase();
+        String expected = "knaveknightknave";
+        if (normalizedAnswer.equals(expected)) {
+            solved = true;
+            return true;
+        };
         return false;
     }
-    
-    String normalizedAnswer = answer.replaceAll("[\\s,]", "").toLowerCase();
-    String expected = "knaveknightknave";
-    return normalizedAnswer.equals(expected);
 }
-        }
