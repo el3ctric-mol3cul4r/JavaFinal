@@ -45,12 +45,15 @@ public class Mathmatics extends Puzzle {
         if (currentQuestion < answerList.size()) {
             if (answer.trim().equals(answerList.get(currentQuestion))) {
                 correctMathAnswers++;
+
+                if (correctMathAnswers >= answerList.size()) {
+                    solved = true;
+                }
+
+                return true;
             }
-        if (correctMathAnswers == answerList.size()) {
-            return true;
         }
-        }
+
         return false;
     }
 }
-
