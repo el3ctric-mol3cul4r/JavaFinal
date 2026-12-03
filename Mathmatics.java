@@ -1,9 +1,15 @@
-import java.util.ArrayList;
-import java.util.Random;
+/* Academic Pledge
+Our group has only used resources indicated below that are allowable. Any use of AI
+followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, Alex Frieders, Alex Kaulfuss
+12/3/26
+**/
 /**
  * Mathmatics class is a subclass of Puzzle and it handles the specific puzzle of mathmatics
  * Author: Treyvon Pearson
  */
+import java.util.ArrayList;
+import java.util.Random;
 public class Mathmatics extends Puzzle {
     private ArrayList<String> questionList = new ArrayList<>();
     private ArrayList<String> answerList = new ArrayList<>();
