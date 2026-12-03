@@ -28,10 +28,6 @@ public class Mathmatics extends Puzzle {
         answerList.add("39");
         questionList.add("What is 12 * 3");
         answerList.add("36");
-        questionList.add("What is 9  + 3");
-        answerList.add("12");
-        questionList.add("What is 19 + 11");
-        answerList.add("30");
     }
     /** getRandomQuestion gets a random question with random number
      * @return returns the random question according ot the question index
@@ -49,12 +45,15 @@ public class Mathmatics extends Puzzle {
         if (currentQuestion < answerList.size()) {
             if (answer.trim().equals(answerList.get(currentQuestion))) {
                 correctMathAnswers++;
+
+                if (correctMathAnswers >= answerList.size()) {
+                    solved = true;
+                }
+
+                return true;
             }
-        if (correctMathAnswers == answerList.size()) {
-            return true;
         }
-        }
+
         return false;
     }
 }
-
