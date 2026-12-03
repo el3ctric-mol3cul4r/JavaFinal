@@ -15,15 +15,25 @@ public class GameHelper {
                 return false;
             }
 
+            /* needed for hangman */
+            puzzle.displayProgress(); 
+
             System.out.print("Enter your answer: ");
             String answer = GameRunner.sc.nextLine().trim();
 
             boolean correct = puzzle.checkAnswer(answer);
-
-            if (correct) {
-                System.out.println("Correct! Puzzle solved!");
+            
+            /* AI help to print hangman-specific feedback. */
+            if (puzzle instanceof Hangman) {
+                if (puzzle.isSolved()) {
+                    System.out.println("You solved the word!");
+                }
             } else {
-                System.out.println("Incorrect. Try again!");
+                if (correct) {
+                    System.out.println("Correct! Puzzle solved!");
+                } else {
+                    System.out.println("Incorrect. Try again!");
+                }
             }
         }
 
