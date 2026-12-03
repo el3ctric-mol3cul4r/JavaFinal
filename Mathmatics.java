@@ -5,7 +5,7 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 12/3/26
 **/
 /**
- * Mathmatics class is a subclass of Puzzle and it handles the specific puzzle of mathmatics
+ * Mathmatics class is a subclass of Puzzle and it handles the specific puzzle of Mathmatics
  * Author: Treyvon Pearson
  */
 import java.util.ArrayList;
@@ -44,7 +44,7 @@ public class Mathmatics extends Puzzle {
         return questionList.get(randomIndex);
     }
     /** checkanswer abstract method from the Puzzle class. THe method checks if the correct answer is entered 
-     * @return correct, a boolean that determines if a question is correct.
+     * @return solved, a boolean that determines if the puzzle can be determined as solved 
      */
     @Override
     public Boolean checkAnswer(String answer) {
