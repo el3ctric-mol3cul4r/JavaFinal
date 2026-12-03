@@ -13,7 +13,7 @@ import java.util.Arrays;
 
 public class Hangman extends Puzzle {
     private String correctAnswer = "puzzling";
-    private int numOfGuesses = 6;
+    private int numOfGuesses = 100;
     private char[] wordState;
 
     public Hangman() {
