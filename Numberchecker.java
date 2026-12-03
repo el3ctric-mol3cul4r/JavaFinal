@@ -17,6 +17,9 @@ import java.util.Scanner;
 public class NumberChecker extends Puzzle {
     private final String fourDigitNumber;
 
+    /**
+     * Creates the number-checking puzzle and selects its random four-digit answer.
+     */
     public NumberChecker() {
         super("Number Checker", "Guess the randomly generated 4-digit number.");
 
@@ -28,6 +31,8 @@ public class NumberChecker extends Puzzle {
      * Checks the numbers in a wordle-style game.
      * @author GPT-6
      * Chat-GPT helped improve the original function.
+     * @param answer the player's four-digit guess
+     * @return {@code true} if the guess is correct; otherwise, {@code false}
      */
     @Override
     public Boolean checkAnswer(String answer) {
@@ -90,15 +95,23 @@ public class NumberChecker extends Puzzle {
         return false;
     }
 
+    /**
+     * Starts the game by invoking the game runner.
+     *
+     * @param args command-line arguments passed to the program
+     */
     public static void main(String[] args) {
         GameRunner.main(args);
     }
 
+    /**
+     * Runs the standalone number-guessing game and saves the player's progress.
+     *
+     * @param userName the username associated with the saved progress
+     * @param scanner the scanner used to read guesses from the player
+     * @throws IOException if saving progress fails
+     */
     public static void play(String userName, Scanner scanner) throws IOException {
-        /* In this puzzle, the user must guess a randomly generated 4-digit number.
-        After every guess, the user will be told if the number is in the correct place, correct in the wrong position, or incorrect.
-        After they guess the number, they will be congratulated and shown their attempt count.
-        Once the game is complete, the user will be taken back to GameRunner to attempt the next puzzle. */
         Random random = new Random();
         int fourDigitNumber = random.nextInt(9000) + 1000; // Generate a random 4-digit number
         String fourDigitString = Integer.toString(fourDigitNumber);

@@ -17,6 +17,11 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Checkpoint {
+    /**
+     * Checks whether a username is already saved and adds it to the user file if it is new.
+     *
+     * @param userName the username to check or save
+     */
     public static void checkUser(String userName) {
         /* The CheckUser method checks if a user already exists in the users.txt file.
         It receives the username as a parameter from the GameRunner class, and then
@@ -52,6 +57,13 @@ public class Checkpoint {
         }
     }
 
+    /**
+     * Saves a user's progress, updating their existing record or adding a new one.
+     *
+     * @param userName the username whose progress is being saved
+     * @param progress the progress value to save
+     * @throws IOException if the user file cannot be read or written
+     */
     public static void saveProgress(String userName, int progress) throws IOException {
         File file = new File("users.txt");
         List<String> lines = new ArrayList<>();
