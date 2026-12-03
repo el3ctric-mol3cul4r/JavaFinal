@@ -9,10 +9,6 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
  * @author Alex Kaulfuss
  */
 public class KnightsAndKnaves extends Puzzle {
-    private final String[] characterNames = {"Carl", "John", "Sam"};
-    // Carl is a Knave, John is a Knight, and Sam is a Knave. 
-    private final boolean[] isKnightSolutions = {false, true, false};
-
     public KnightsAndKnaves() {
         super("Knights and Knaves", "Determine who is a knight and who is a knave.");
     }
