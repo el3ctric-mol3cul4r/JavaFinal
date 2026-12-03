@@ -10,6 +10,7 @@ import java.util.Scanner;
 public class GameRunner {
     public static Scanner sc = new Scanner(System.in);
     static final int totalPuzzles = 5;
+    /* Checkpoint will be used for I/O saving */
     static int checkpoint = 0;
     static final String escapeCode = "73574";
     static String userName;
@@ -20,7 +21,7 @@ public class GameRunner {
      */
     static final int runTime = 15 * 60;
     static long startTime;
-
+   
     public static void main(String[] args) {
         System.out.println("Welcome to the Murderous Puzzles Escape Room. What is your name?");
         /* put in the stuff checking for a user here */
@@ -53,12 +54,22 @@ public class GameRunner {
             }
         }
     }
-
-        public static String getUserName() {
+        
+        /**
+        * This asks the user for their username.
+        * @author Charlie Sanchez
+        */
+        public static void getUserName() {
             System.out.println("Enter your username, or type 'quit' to exit: ");
-            return sc.nextLine().trim();
+            userName = sc.nextLine().trim();
         }
-
+        
+        /**
+        * This starts the game, the timer, and ends the game if time runs out.
+        It adds to the checkpoint count each game, and then the switch case loads
+        the next game using this number.
+        * @author Charlie Sanchez
+        */
         public static void startGame() {
             System.out.println("The escape room starts now!");
             startTime = System.currentTimeMillis();
@@ -115,14 +126,24 @@ public class GameRunner {
 
         }
 
-
+        /**
+        * This checks if the timer has run out.
+        * @return Boolean - Whether or not it has run out.
+        * @author Charlie Sanchez, GPT-6
+        * Again, Chat-GPT helped me with the timer.
+        */
         public static boolean timeIsUp() {
             long elapsed = (System.currentTimeMillis() - startTime)/ 1000;
             return elapsed >= runTime;
         }
-
+        
+        /**
+        * This displays if the user has finished all puzzles and time hasn't run out.
+        * It allows the user to enter the escape code and verifies it is correct.
+        * @author Charlie Sanchez
+        */
         public static void enterEscapeCode() {
-            System.out.println("\nYou have completed all five pyzzles.");
+            System.out.println("\nYou have completed all five puzzles.");
             System.out.println("Enter the five-digit code to escape. ");
 
             while(!timeIsUp()) {
@@ -139,7 +160,11 @@ public class GameRunner {
 
             gameOver();
         }
-
+        
+        /**
+        * This simply prints out the gameOver message, which is called if time runs out.
+        * @author Charlie Sanchez
+        */
         public static void gameOver() {
             System.out.println("You failed to escape. Good luck making it out alive.");
         }
