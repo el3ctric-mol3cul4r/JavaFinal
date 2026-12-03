@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class GameRunner {
-    static Scanner sc = new Scanner(System.in);
+    public static Scanner sc = new Scanner(System.in);
     static final int totalPuzzles = 5;
     static int checkpoint = 0;
     static final String escapeCode = "73574";
@@ -52,6 +52,7 @@ public class GameRunner {
                     System.out.println("Not an option, try again.");
             }
         }
+    }
 
         public static String getUserName() {
             System.out.println("Enter your username, or type 'quit' to exit: ");
@@ -80,11 +81,15 @@ public class GameRunner {
                     solved = GameHelper.runPuzzle(hangman);
                     break;
                 case 2: 
-                    LogicGrid logicGrid = new LogicGrid();
+                    LogicGrid logicGrid = new LogicGrid(
+                        "Logic Grid",
+                        "Match each person with their correct color and pet.");
                     solved = GameHelper.runPuzzle(logicGrid);
                     break;
                 case 3: 
-                    Mathmatics mathematics = new Mathmatics();
+                    Mathmatics mathematics = new Mathmatics(
+                        "Mathematics", 
+                        "Correctly solve the questions.");
                     solved = GameHelper.runPuzzle(mathematics);
                     break;
                 case 4: 
@@ -122,7 +127,7 @@ public class GameRunner {
 
             while(!timeIsUp()) {
                 System.out.print("Escape code ");
-                String guess = sc.nextLine.trim();
+                String guess = sc.nextLine().trim();
 
                 if (guess.equals(escapeCode)) {
                     System.out.println("Congrats, you have escaped!");
@@ -139,4 +144,4 @@ public class GameRunner {
             System.out.println("You failed to escape. Good luck making it out alive.");
         }
     }
-}
+

@@ -15,7 +15,7 @@ public class GameHelper {
         }
 
         System.out.print("Enter your answer: ");
-        String answer = sc.nextLine().trim();
+        String answer = GameRunner.sc.nextLine().trim();
 
         boolean correct = puzzle.checkAnswer(answer);
 
