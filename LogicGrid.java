@@ -10,6 +10,8 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 * @author Charlie Sanchez
 */
 import java.util.Random;
+import java.util.Arrays;
+import java.util.Collections;
 
 public class LogicGrid extends Puzzle {
     private String[] people;
@@ -17,6 +19,8 @@ public class LogicGrid extends Puzzle {
     private String[] pets;
     private String[] clues;
     private String[] correctAnswers;
+    /* needed to output cluesDisplayed only once */
+    private boolean cluesDisplayed = false;
 
     protected void setSolved(boolean solved) {
         this.solved = solved;
@@ -33,6 +37,7 @@ public class LogicGrid extends Puzzle {
         Random random = new Random();
         int puzzleNumber = random.nextInt(3) + 1;
         loadPuzzle(puzzleNumber);
+        createCorrectAnswers();
     }
 
     private void loadPuzzle(int puzzleNumber) {
@@ -67,7 +72,33 @@ public class LogicGrid extends Puzzle {
         }
     }
 
+    private void shuffleLists() {
+        Collections.shuffle(Arrays.asList(people));
+        Collections.shuffle(Arrays.asList(colors));
+        Collections.shuffle(Arrays.asList(pets));
+    }
+
     public void displayClues() {
+        shuffleLists();
+
+        System.out.println("\nHere are the people:");
+        /* display the people in a bulleted list. */
+        for (String person : people) {
+            System.out.println("- " + person);
+        }
+        
+        System.out.println("\nHere are the colors:");
+        /* display the colors in a bulleted list. */
+        for (String color : colors) {
+            System.out.println("- " + color);
+        }
+        
+        System.out.println("\nHere are the pets:");
+        /* display the pets in a bulleted list. */
+        for (String pet : pets) {
+            System.out.println("- " + pet);
+        }
+
         System.out.println("Here are the clues for this puzzle:");
         /* display the clues in a bulleted list. */
         for (String clue : clues) {
@@ -75,12 +106,23 @@ public class LogicGrid extends Puzzle {
         }
     }
 
+    private void createCorrectAnswers() {
+        correctAnswers = new String[3];
+        for (int i = 0; i < 3; i++) {
+            correctAnswers[i] = people[i] + "," + colors[i] + "," + pets[i];
+        }
+    }
+
    @Override
     public void displayProgress() {
+        if (!cluesDisplayed) {
         displayClues();
+    }
 
         System.out.println("\nEnter your answers in this format:");
         System.out.println("Person,Color,Pet; Person,Color,Pet; Person,Color,Pet");
+
+        cluesDisplayed = true;
     }
 
     @Override
@@ -141,5 +183,3 @@ public class LogicGrid extends Puzzle {
         }
     }
 }
-
-/* add the condition that lets the player try again if they mess up in gamerunner. */
