@@ -14,7 +14,31 @@ import java.io.IOException;
 import java.util.Random;
 import java.util.Scanner;
 
-public class Numberchecker {
+public class NumberChecker extends Puzzle {
+    private final String fourDigitNumber;
+
+    public NumberChecker() {
+        super("Number Checker", "Guess the randomly generated 4-digit number.");
+
+        Random random = new Random();
+        fourDigitNumber = Integer.toString(random.nextInt(9000) + 1000);
+    }
+
+    @Override
+    public Boolean checkAnswer(String answer) {
+        if (answer == null) {
+            return false;
+        }
+
+        String normalizedAnswer = answer.trim();
+        if (!normalizedAnswer.matches("\\d{4}")) {
+            return false;
+        }
+
+        solved = normalizedAnswer.equals(fourDigitNumber);
+        return solved;
+    }
+
     public static void main(String[] args) {
         GameRunner.main(args);
     }
