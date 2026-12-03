@@ -29,10 +29,12 @@ public class GameHelper {
                     System.out.println("You solved the word!");
                 }
             } else {
-                if (correct) {
+                if (correct && puzzle.isSolved()) {
                     System.out.println("Correct! Puzzle solved!");
+                } else if (correct) {
+                    System.out.println("Correct, next question.");
                 } else {
-                    System.out.println("Incorrect. Try again!");
+                    System.out.println("Incorrect, try again.");
                 }
             }
         }

@@ -16,6 +16,9 @@ public class Mathmatics extends Puzzle {
     private Random rNumber = new Random();
     private int currentQuestion = 0;
     private int correctMathAnswers = 0;
+    /* needed to track if current question has been displayed */
+    private boolean questionDisplayed = false;
+
     /** Mathmatics constructor 
      * @param name the name of the item - String
      * @param instuctions the instructions of the puzzle - String
@@ -35,6 +38,7 @@ public class Mathmatics extends Puzzle {
         questionList.add("What is 12 * 3");
         answerList.add("36");
     }
+    
     /** getRandomQuestion gets a random question with random number
      * @return returns the random question according ot the question index
      */
@@ -43,14 +47,39 @@ public class Mathmatics extends Puzzle {
         currentQuestion = randomIndex;
         return questionList.get(randomIndex);
     }
+
+    @Override
+    public void displayProgress() {
+        if (!questionDisplayed) {
+            System.out.println("\n" + getRandomQuestion() + "?");
+            questionDisplayed = true;
+        }
+    }
+
     /** checkanswer abstract method from the Puzzle class. THe method checks if the correct answer is entered 
      * @return solved, a boolean that determines if the puzzle can be determined as solved 
      */
     @Override
     public Boolean checkAnswer(String answer) {
         if (currentQuestion < answerList.size()) {
+            if (answer == null || answer.trim().isEmpty()) {
+                return false;
+            }
+
             if (answer.trim().equals(answerList.get(currentQuestion))) {
                 correctMathAnswers++;
+
+                /* removes the current question and its answer from the list */
+                questionList.remove(currentQuestion);
+                answerList.remove(currentQuestion);
+
+                /* allows the next question to be displayed */
+                questionDisplayed = false;
+
+                /* if the question list is empty, it has been solved */
+                if (questionList.isEmpty()) {
+                    solved = true;
+                }
 
                 if (correctMathAnswers >= answerList.size()) {
                     solved = true;
