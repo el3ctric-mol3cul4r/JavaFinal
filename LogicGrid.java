@@ -75,49 +75,70 @@ public class LogicGrid extends Puzzle {
         }
     }
 
+   @Override
+    public void displayProgress() {
+        displayClues();
+
+        System.out.println("\nEnter your answers in this format:");
+        System.out.println("Person,Color,Pet; Person,Color,Pet; Person,Color,Pet");
+    }
+
     @Override
     public Boolean checkAnswer(String answer) {
-        String[] guesses = answer.split(";");
-        /* check if the person entered three sets of guesses. */
-        if (guesses.length != 3) {
-            setSolved(false);
-            return false;
-        }
+        try {
 
-        /* track which answers have been matched in a boolean list */
-        boolean[] matched = new boolean[3];
-
-        for (int i = 0; i < guesses.length; i++) {
-            /* separate the guessed name, color, and pet in each set. */
-            String[] attributes = guesses[i].split(",");
-            /* if an attribute is missing in a set, return false. */
-            if (attributes.length != 3) {
+            if (answer == null || answer.trim().isEmpty()) {
                 setSolved(false);
                 return false;
             }
 
-            /* remove spaces around each attribute */
-            String guessedAnswer = attributes[0].trim() + "," + attributes[1].trim() + "," + attributes[2].trim();
-            boolean found = false;
+            String[] guesses = answer.split(";");
+            /* check if the person entered three sets of guesses. */
+            if (guesses.length != 3) {
+                setSolved(false);
+                return false;
+            }
 
-            /* check the three attributes and ignore uppercase. Return false if they do not equal. */
-            for (int j = 0; j < correctAnswers.length; j++) {
-                if (!matched[j] && guessedAnswer.equalsIgnoreCase(correctAnswers[j])) {
-                    matched[j] = true;
-                    found = true;
-                    break;
+            /* track which answers have been matched in a boolean list */
+            boolean[] matched = new boolean[3];
+
+            for (int i = 0; i < guesses.length; i++) {
+                /* separate the guessed name, color, and pet in each set. */
+                String[] attributes = guesses[i].split(",");
+                /* if an attribute is missing in a set, return false. */
+                if (attributes.length != 3) {
+                    setSolved(false);
+                    return false;
+                }
+
+                /* remove spaces around each attribute */
+                String guessedAnswer = attributes[0].trim() + "," + attributes[1].trim() + "," + attributes[2].trim();
+                boolean found = false;
+
+                /* check the three attributes and ignore uppercase. Return false if they do not equal. */
+                for (int j = 0; j < correctAnswers.length; j++) {
+                    if (!matched[j] && guessedAnswer.equalsIgnoreCase(correctAnswers[j])) {
+                        matched[j] = true;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    setSolved(false);
+                    return false;
                 }
             }
 
-            if (!found) {
-                setSolved(false);
-                return false;
-            }
-        }
+            /* if all attributes match, return true. */
+                setSolved(true);
+                return true;
 
-        /* if all attributes match, return true. */
-            setSolved(true);
-            return true;
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please try again.");
+            setSolved(false);
+            return false;
+        }
     }
 }
 
