@@ -4,7 +4,11 @@ followed the course AI Use Policy and is documented in our code. The work submit
 our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, Alex Frieders, Alex Kaulfuss
 12/1/26
 */
-
+/**
+ * Knights and Knaves: extends puzzle class
+ * @author Alex Kaulfuss, Gemini
+ * I wrote the entire story. Gemini did the tedious work of putting it into print blocks. 
+ */
 public class Story {
     // --- Intro & First Room ---
     public void printIntro() {
@@ -71,19 +75,13 @@ public class Story {
     }
 
     // --- Final Endings ---
-    public void printFirstTryWarning() {
-        System.out.println("Incorrect. One more shot. Look at the words.");
-    }
-
+    
     public void printEnding(boolean success, int attempt) {
-        if (success && attempt == 1) {
+        if (success) {
             System.out.println("Correct! Good deduction skills. The doors unlock, and your best friend is on the other side.");
             System.out.println("You run to them and hug them, and a chest falls from an upper window. …It’s filled with cash.");
-        } else if (success && attempt == 2) {
-            System.out.println("Finally, correct. The doors unlock, and your best friend is on the other side.");
-            System.out.println("You run to them and hug them.");
         } else {
-            System.out.println("Wrong. Boom! The doors unlock, but you sink to the ground. Your best friend is dead.");
+            System.out.println("You run out of time. Boom! The doors unlock, but you sink to the ground. Your best friend is dead.");
         }
     }
 }

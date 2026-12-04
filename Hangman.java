@@ -11,7 +11,7 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 //AI (gemini) was used for minor logic and debugging
 import java.util.Arrays;
 
-public class Hangman extends Puzzle {
+public class Hangman extends Puzzle implements Hintable{
     private String correctAnswer = "puzzling";
     private int numOfGuesses = 100;
     private char[] wordState;
@@ -69,8 +69,11 @@ public class Hangman extends Puzzle {
     public int getNumOfGuesses() {
         return numOfGuesses;
     }
+     @Override
+    public String getHint() {
+    return "The word contains a z...";}
 
-    /* prints the progress towards the word. */
+     /* prints the progress towards the word. */
     @Override
     public void displayProgress() {
         System.out.print("Word: ");
@@ -82,4 +85,5 @@ public class Hangman extends Puzzle {
         System.out.println();
         System.out.println("Guesses remaining: " + numOfGuesses);
     }
+
 }
