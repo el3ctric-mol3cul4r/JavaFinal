@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.Random;
 import java.util.Scanner;
 
-public class NumberChecker extends Puzzle {
+public class NumberChecker extends Puzzle implements Hintable{
     private final String fourDigitNumber;
 
     /**
@@ -153,4 +153,8 @@ public class NumberChecker extends Puzzle {
         Checkpoint.saveProgress(userName, 1);
         System.out.println("Saved progress for " + userName + ".");
     }
+     @Override
+    public String getHint() {
+    return "Don't reuse incorrect numbers! It wastes guesses.";
+}
 }

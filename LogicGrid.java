@@ -9,11 +9,11 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 * Creates the logicGrid, subclass of Puzzle.
 * @author Charlie Sanchez
 */
-import java.util.Random;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Random;
 
-public class LogicGrid extends Puzzle {
+public class LogicGrid extends Puzzle implements Hintable {
     private String[] people;
     private String[] colors;
     private String[] pets;
@@ -182,4 +182,8 @@ public class LogicGrid extends Puzzle {
             return false;
         }
     }
+    @Override
+    public String getHint() {
+    return "Make sure you follow the format exactly. Don't be afraid to try multiple times.";
+}
 }

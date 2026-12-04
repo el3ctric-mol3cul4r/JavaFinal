@@ -10,7 +10,7 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
  */
 import java.util.ArrayList;
 import java.util.Random;
-public class Mathmatics extends Puzzle {
+public class Mathmatics extends Puzzle implements Hintable {
     private ArrayList<String> questionList = new ArrayList<>();
     private ArrayList<String> answerList = new ArrayList<>();
     private Random rNumber = new Random();
@@ -91,4 +91,8 @@ public class Mathmatics extends Puzzle {
 
         return false;
     }
+    @Override
+    public String getHint() {
+    return "Come on, dude, did you graduate middle school?";
+}
 }
