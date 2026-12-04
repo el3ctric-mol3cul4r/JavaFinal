@@ -38,9 +38,9 @@ public class GameRunner {
     static ArrayList<Items> collectedItems = new ArrayList<>();
 
     public static void displayInventory() {
-        System.out.print("Maybe your items can help?");
+        System.out.println("Maybe your items can help?");
         for (Items item : collectedItems) {
-            System.out.println("- " + item);
+            System.out.println("\n- " + item.getName());
         }
     }
 
@@ -172,7 +172,7 @@ public class GameRunner {
             displayInventory();
 
             while(!timeIsUp()) {
-                System.out.print("Escape code ");
+                System.out.println("Escape code ");
                 String guess = sc.nextLine().trim();
 
                 if (guess.equals(escapeCode)) {
