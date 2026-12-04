@@ -6,14 +6,17 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 */
 import java.io.IOException;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class GameRunner {
     public static Scanner sc = new Scanner(System.in);
     static final int totalPuzzles = 5;
+
     /* Checkpoint will be used for I/O saving */
     static int checkpoint = 0;
     static final String escapeCode = "73574";
     static String userName;
+
     /**
      * Creates and displays a 15-minute timer.
      * @author Charlie Sanchez, GPT-6
@@ -21,7 +24,26 @@ public class GameRunner {
      */
     static final int runTime = 15 * 60;
     static long startTime;
-   
+
+    /* create the array of items given to the user as rewards */
+    static Items[] rewards = {
+        new Items("Banana", 1),
+        new Items("Gun", 2),
+        new Items("Knife", 3),
+        new Items("Machete", 4),
+        new Items("Bone", 5),
+    };
+    
+    /* this arrayList will hold the items collected and display them at the end */
+    static ArrayList<Items> collectedItems = new ArrayList<>();
+
+    public static void displayInventory() {
+        System.out.print("Maybe your items can help?");
+        for (Items item : collectedItems) {
+            System.out.println("- " + item);
+        }
+    }
+
     public static void main(String[] args) {
         System.out.println("Welcome to the Murderous Puzzles Escape Room. What is your name?");
         /* put in the stuff checking for a user here */
@@ -117,13 +139,15 @@ public class GameRunner {
             checkpoint = i + 1;
             /* save progress method here */
 
-            System.out.println("You unlocked an item!");
-            /* code to give item here */
-
+            /* add the items to arrayList as more are collected. */
+            for (Items item : rewards) {
+               if (item.getItemPuzzleLevel() == checkpoint) {
+                    collectedItems.add(item);
+                    break;
+               } 
             }
-
+            }
             enterEscapeCode();
-
         }
 
         /**
@@ -145,6 +169,7 @@ public class GameRunner {
         public static void enterEscapeCode() {
             System.out.println("\nYou have completed all five puzzles.");
             System.out.println("Enter the five-digit code to escape. ");
+            displayInventory();
 
             while(!timeIsUp()) {
                 System.out.print("Escape code ");
