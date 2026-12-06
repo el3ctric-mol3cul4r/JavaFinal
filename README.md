@@ -27,15 +27,15 @@ To play the game Download or clone the GitHub repository
 ## Project Architecture
 The project itself uses object-oriented programming across multiple files. An abstract class and interface is also used in the program
 ## Classes 
-  GameRunner - the main class of the game handles game progression
-  GameHelper - helps with gameplay and puzzle management
-  Checkpoint - Saves and loads player's progress
-  Puzzle - An abstract superclass for all the puzzles
-  Hintable - interface for puzzle hints
-  Items - collectible items at the end of each puzzle and the escape clues
-  Story - collection of narration for the game
-  NumberChecker - Puzzle #1 Numerical Deduction 
-  Hangman - Puzzle #2 word guessing
-  Logic Grid - Puzzle #3 Logical Reasoning
-  Mathematics - Puzzle #4 mathematical questioning 
-  Knights and Knaves Puzzle -#5 Truths-and-a-Lie.
+  - GameRunner -- the main class of the game handles game progression
+  - GameHelper -- helps with gameplay and puzzle management
+  - Checkpoint -- Saves and loads player's progress
+  - Puzzle -- An abstract superclass for all the puzzles
+  - Hintable -- interface for puzzle hints
+  - Items -- collectible items at the end of each puzzle and the escape clues
+  - Story -- collection of narration for the game
+  - NumberChecker -- Puzzle #1 Numerical Deduction 
+  - Hangman -- Puzzle #2 word guessing
+  - Logic Grid -- Puzzle #3 Logical Reasoning
+  - Mathematics - -Puzzle #4 mathematical questioning 
+  - Knights and Knaves Puzzle -- #5 Truths-and-a-Lie.
