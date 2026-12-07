@@ -5,13 +5,25 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 12/1/26
 */
 
+/**
+* Writes users to the users.txt file, then reads the file if it is populated.
+* @author Charlie Sanchez, Alex Frieders
+*/
 import java.io.*;
 import java.util.ArrayList;
 
 public class Checkpoint {
+    /* create the users.txt file */
+    static final String fileName = "users.txt";
 
-    static final String fileName = "checkpoints.txt";
-
+    /**
+     * Creates and displays a 15-minute timer.
+     * @param 
+     * @return
+     * @throws
+     * @author Charlie Sanchez, Alex Frieders
+     * Chat-GPT helped me with the timer that starts and runs during the game. 
+     */
     public static void saveCheckpoint(String username, int checkpoint)
             throws IOException {
 
