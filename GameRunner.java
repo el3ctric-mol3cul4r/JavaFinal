@@ -16,6 +16,7 @@ public class GameRunner {
     static int checkpoint = 0;
     static final String escapeCode = "73574";
     static String userName;
+    static String input;
 
     /**
      * Creates and displays a 15-minute timer.
@@ -24,6 +25,7 @@ public class GameRunner {
      */
     static final int runTime = 7 * 60;
     static long startTime;
+    static int remainingTime = runTime;
     
     /**
      * Displays the timer at every checkpoint/after every game.
@@ -31,12 +33,47 @@ public class GameRunner {
      * As mentioned, Chat-GPT helped me with the timer.
      */
     public static void displayTimer() {
-        long elapsed = (System.currentTimeMillis() - startTime) / 1000;
-        long remaining = runTime - elapsed;
+        int remaining = getRemainingTime();
         long minutes = remaining / 60;
         long seconds = remaining % 60;
         
         System.out.printf("Time remaining: %02d:%02d%n", minutes, seconds);
+    }
+    
+    /**
+     * Calculates the remaining time, subtracting elapsed time from the saved start time.
+     * @returns the amount of remaining time left.
+     * @author Charlie Sanchez, GPT-6
+     * As mentioned, Chat-GPT helped me with the timer.
+     */
+    public static int getRemainingTime() {
+        long elapsed = (System.currentTimeMillis() - startTime) / 1000;
+        return Math.max(0, remainingTime - (int) elapsed);
+    }
+    
+    /**
+     * Checks everything the user inputs to see if they quit.
+     * If so, their progress is saved. 
+     * @returns input (String) - the user's non-quit input.
+     * @throws IOException - Used when file is not found or operation fails.
+     * @throws InvalidCheckpointException - Used if the user changes their checkpoint to an invalid number.
+     * @author Charlie Sanchez
+     */
+    public static String getInput() {
+        input = sc.nextLine().trim();
+        if (input.equalsIgnoreCase("quit")) {
+            System.out.println("Oh. We'll save your progress..");
+            try {
+                saveCurrentProgress();
+            } catch (IOException | InvalidCheckpointException e) {
+                System.out.println("We couldn't save it.");
+            }
+            
+            System.out.println("Okay, we saved it.");
+            System.exit(0);
+        } 
+        
+        return input;
     }
 
     /* create the array of items given to the user as rewards */
@@ -211,8 +248,7 @@ public class GameRunner {
         * Again, Chat-GPT helped me with the timer.
         */
         public static boolean timeIsUp() {
-            long elapsed = (System.currentTimeMillis() - startTime)/ 1000;
-            return elapsed >= runTime;
+            return getRemainingTime() <= 0;
         }
         
         /**
