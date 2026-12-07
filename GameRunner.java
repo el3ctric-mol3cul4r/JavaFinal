@@ -5,8 +5,8 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 12/1/26
 */
 import java.io.IOException;
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class GameRunner {
     public static Scanner sc = new Scanner(System.in);
@@ -62,7 +62,6 @@ public class GameRunner {
         System.out.println("Welcome to the Murderous Puzzles Escape Room. What is your name?");
         getUserName();
         boolean Playing = true; 
-
         while(Playing) {
             System.out.println("Main menu");
             System.out.println("1. Start New Game");
@@ -127,6 +126,8 @@ public class GameRunner {
         public static void startGame() {
             System.out.println("The escape room starts now!");
             startTime = System.currentTimeMillis();
+            Story.printIntro();
+
 
             for (int i = checkpoint; i < totalPuzzles; i++) {
                 if (timeIsUp()) {
