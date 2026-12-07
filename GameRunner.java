@@ -4,10 +4,10 @@ followed the course AI Use Policy and is documented in our code. The work submit
 our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, Alex Frieders, Alex Kaulfuss
 12/1/26
 */
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
-
 /**
  * GameRunner: Main class that displays the story. 
  * I know I could have made another class with all the functions,

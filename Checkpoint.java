@@ -5,17 +5,15 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 12/1/26
 */
 
-/**
-* Writes users to the users.txt file, then reads the file if it is populated.
-* @author Charlie Sanchez, Alex Frieders
-*/
 import java.io.*;
 import java.util.ArrayList;
-
+/**
+* Checkpoint: Writes users to the users.txt file, then reads the file if it is populated.
+* @author Charlie Sanchez, Alex Frieders
+*/
 public class Checkpoint {
     /* create the users.txt file */
     static final String fileName = "users.txt";
-
     /**
      * Writes the user's name and checkpoint into the file.
      * @param username (String) - The user's name that they give in GameRunner.
@@ -73,7 +71,6 @@ public class Checkpoint {
         }
         /* open the file for writing the new save(s). */
         PrintWriter writer = new PrintWriter(new FileWriter(file));
-        
         /* for each user and checkpoint in saves, */
         for (String save : saves) {
             /* add their info on a separate line in the file. */
@@ -82,7 +79,6 @@ public class Checkpoint {
         /* close the file after finishing. */
         writer.close();
     }
-    
     /**
      * Loads the user's name and checkpoint, using the username to search.
      * @param username (String) - The user's name that they give in GameRunner.
@@ -100,7 +96,6 @@ public class Checkpoint {
         }
         /* open the file object to read from it. */
         BufferedReader reader = new BufferedReader(new FileReader(file));
-
         String line;
         /* reads lines until there are no more lines to read. AI was used for this line.*/
         while ((line = reader.readLine()) != null) {
@@ -127,7 +122,6 @@ public class Checkpoint {
         /* if no save file data exists, the user has no progress, so return checkpoint 0. */
         return 0;
     }
-    
     /**
     * Loads the remaining time saved for a player.
     * @param username The player's username.

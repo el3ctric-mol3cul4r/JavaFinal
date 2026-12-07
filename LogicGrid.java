@@ -5,14 +5,13 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 12/1/26
 */
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Random;
 /**
 * Creates the logicGrid, subclass of Puzzle.
 * @author Charlie Sanchez
 */
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Random;
-
 public class LogicGrid extends Puzzle implements Hintable {
     private String[] people;
     private String[] colors;
@@ -21,11 +20,10 @@ public class LogicGrid extends Puzzle implements Hintable {
     private String[] correctAnswers;
     /* needed to output cluesDisplayed only once */
     private boolean cluesDisplayed = false;
-
+    /* sets the puzzle to solved. */
     protected void setSolved(boolean solved) {
         this.solved = solved;
     }
-
     /**
      * Creates the logicGrid and picks a random one.
      * @author Charlie Sanchez, GPT-6
@@ -33,51 +31,58 @@ public class LogicGrid extends Puzzle implements Hintable {
      */
     public LogicGrid(String name, String instructions) {
         super(name, instructions);
-
+        /* randomization */
         Random random = new Random();
         int puzzleNumber = random.nextInt(3) + 1;
         loadPuzzle(puzzleNumber);
         createCorrectAnswers();
     }
-
+    /**
+     * Loads a selected puzzle depending on the number given by the randomization. 
+     * @author Charlie Sanchez 
+     */
     private void loadPuzzle(int puzzleNumber) {
-
         switch(puzzleNumber) {
             case 1: 
-            people = new String[]{"David", "Lucy", "Rebecca"};
-            colors = new String[]{"Yellow", "Purple", "Blue"};
-            pets = new String[]{"Dog", "Cat", "Shark"};
-            clues = new String[]{"David owns the dog.", "Lucy likes purple.", "Rebecca owns the shark."};
-            break;
-
+                people = new String[]{"David", "Lucy", "Rebecca"};
+                colors = new String[]{"Yellow", "Purple", "Blue"};
+                pets = new String[]{"Dog", "Cat", "Shark"};
+                clues = new String[]{"David owns the dog.", "Lucy likes purple.", "Rebecca owns the shark."};
+                break;
             case 2: 
-            people = new String[]{"Nick", "Bob", "Paul"};
-            colors = new String[]{"Yellow", "Blue", "Green"};
-            pets = new String[]{"Worm", "Horse", "Rat"};
-            clues = new String[]{"Nick likes dirt.", "Paul does not like blue.", "Bob owns a stable."};
-            break;
-
+                people = new String[]{"Nick", "Bob", "Paul"};
+                colors = new String[]{"Yellow", "Blue", "Green"};
+                pets = new String[]{"Worm", "Horse", "Rat"};
+                clues = new String[]{"Nick likes dirt.", "Paul does not like blue.", "Bob owns a stable."};
+                break;
             case 3: 
-            people = new String[]{"Carlos", "Daniel", "Sam"};
-            colors = new String[]{"Black", "Red", "White"};
-            pets = new String[]{"Dog", "Fish", "Ferret"};
-            clues = new String[]{"Carlos is a vampire.", "Daniel is a pescatarian.", "Sam wears white and is scared of dogs."};
-            break;
+                people = new String[]{"Carlos", "Daniel", "Sam"};
+                colors = new String[]{"Black", "Red", "White"};
+                pets = new String[]{"Dog", "Fish", "Ferret"};
+                clues = new String[]{"Carlos is a vampire.", "Daniel is a pescatarian.", "Sam wears white and is scared of dogs."};
+                break;
         }
-
         /* concatenate the correct answers so you can compare them later. */
         correctAnswers = new String[3];
         for (int i = 0; i < 3; i++) {
             correctAnswers[i] = people[i] + "," + colors[i] + "," + pets[i];
         }
     }
-
+    /**
+     * Shuffles the order of the items displayed in the clues lists,
+     * Since the answers are in the correct order originally.
+     * @author Charlie Sanchez, GPT-6
+     * Chat-GPT helped me with the shuffling/randomization.
+     */
     private void shuffleLists() {
         Collections.shuffle(Arrays.asList(people));
         Collections.shuffle(Arrays.asList(colors));
         Collections.shuffle(Arrays.asList(pets));
     }
-
+    /**
+     * Displays the people, colors, pets, and clues in each puzzle.
+     * @author Charlie Sanchez
+     */
     public void displayClues() {
         shuffleLists();
 
@@ -86,26 +91,22 @@ public class LogicGrid extends Puzzle implements Hintable {
         for (String person : people) {
             System.out.println("- " + person);
         }
-        
         System.out.println("\nHere are the colors:");
         /* display the colors in a bulleted list. */
         for (String color : colors) {
             System.out.println("- " + color);
         }
-        
         System.out.println("\nHere are the pets:");
         /* display the pets in a bulleted list. */
         for (String pet : pets) {
             System.out.println("- " + pet);
         }
-
         System.out.println("Here are the clues for this puzzle:");
         /* display the clues in a bulleted list. */
         for (String clue : clues) {
             System.out.println("- " + clue);
         }
     }
-
     private void createCorrectAnswers() {
         correctAnswers = new String[3];
         for (int i = 0; i < 3; i++) {

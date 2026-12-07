@@ -4,6 +4,7 @@ followed the course AI Use Policy and is documented in our code. The work submit
 our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, Alex Frieders, Alex Kaulfuss
 12/1/26
 */
+
 /**
  * Hangman: extends puzzle class
  * @author Alex Kaulfuss

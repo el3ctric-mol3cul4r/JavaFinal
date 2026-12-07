@@ -16,26 +16,19 @@ public class GameHelper {
      * Chat-GPT helped me with the logic and flow of this function.
      */
     public static boolean runPuzzle(Puzzle puzzle) {
-    
         System.out.println("\n" + puzzle.getName());
         System.out.println(puzzle.getInstructions());
-
         /* correct/incorrect checking loop continues while the puzzle is unsolved
         and time has not run out yet. */
         while (!puzzle.isSolved()) {
-
             if (GameRunner.timeIsUp()) {
                 return false;
             }
-
             /* needed for hangman */
             puzzle.displayProgress(); 
-
             System.out.print("Enter your answer: ");
             String answer = GameRunner.getInput();
-
             boolean correct = puzzle.checkAnswer(answer);
-            
             /* AI help to print hangman-specific feedback. */
             if (puzzle instanceof Hangman) {
                 if (puzzle.isSolved()) {
@@ -53,7 +46,6 @@ public class GameHelper {
                 }
             }
         }
-
         return true;
     }
 }
