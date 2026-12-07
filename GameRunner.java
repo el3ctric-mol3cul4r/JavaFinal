@@ -22,7 +22,7 @@ public class GameRunner {
      * @author Charlie Sanchez, GPT-6
      * Chat-GPT helped me with the timer that starts and runs during the game. 
      */
-    static final int runTime = 5 * 60;
+    static final int runTime = 7 * 60;
     static long startTime;
     
     /**
