@@ -68,11 +68,10 @@ public class GameRunner {
             }
             try {
                 saveCurrentProgress();
+                System.out.println("Okay, we saved it.");
             } catch (IOException | InvalidCheckpointException e) {
                 System.out.println("We couldn't save it.");
             }
-            
-            System.out.println("Okay, we saved it.");
             System.exit(0);
         } 
         
@@ -143,7 +142,9 @@ public class GameRunner {
                         remainingTime = Checkpoint.loadTimeRemaining(userName);
                         System.out.println("Welcome back, " + userName + "!");
                         System.out.println("Loading checkpoint: " + checkpoint);
-                        
+                        /* display the saved remaining time. */
+                        startTime = System.currentTimeMillis();
+                        displayTimer();
                         /* reinstate items */
                         collectedItems.clear();
                         for (Items item : rewards) {
@@ -287,6 +288,7 @@ public class GameRunner {
 
                 if (guess.equals(escapeCode)) {
                     Story.printEnding();
+                    gameInProgress = false;
                     return;
                 } else {
                     System.out.println("Sorry, that is incorrect. Try again.");
@@ -303,6 +305,7 @@ public class GameRunner {
         */
         public static void gameOver() {
         Story.printOutOfTime();
+        gameInProgress = false;
     }
     }
 
