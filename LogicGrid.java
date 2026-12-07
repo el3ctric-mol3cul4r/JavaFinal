@@ -62,11 +62,6 @@ public class LogicGrid extends Puzzle implements Hintable {
                 clues = new String[]{"Carlos is a vampire.", "Daniel is a pescatarian.", "Sam wears white and is scared of dogs."};
                 break;
         }
-        /* concatenate the correct answers so you can compare them later. */
-        correctAnswers = new String[3];
-        for (int i = 0; i < 3; i++) {
-            correctAnswers[i] = people[i] + "," + colors[i] + "," + pets[i];
-        }
     }
     /**
      * Shuffles the order of the items displayed in the clues lists,
@@ -85,7 +80,6 @@ public class LogicGrid extends Puzzle implements Hintable {
      */
     public void displayClues() {
         shuffleLists();
-
         System.out.println("\nHere are the people:");
         /* display the people in a bulleted list. */
         for (String person : people) {
@@ -107,44 +101,54 @@ public class LogicGrid extends Puzzle implements Hintable {
             System.out.println("- " + clue);
         }
     }
+    /**
+     * Creates the correct answers for each puzzle.
+     * @author Charlie Sanchez
+     */
     private void createCorrectAnswers() {
         correctAnswers = new String[3];
+        /* concatenate the correct answers so you can compare them later. */
         for (int i = 0; i < 3; i++) {
             correctAnswers[i] = people[i] + "," + colors[i] + "," + pets[i];
         }
     }
-
    @Override
+   /**
+     * Overrides the displayProgress method.
+     * @author Charlie Sanchez
+     */
     public void displayProgress() {
+        /* if the clues have not been displayed yet, display only once on the first try. */
         if (!cluesDisplayed) {
         displayClues();
     }
-
+        /* give the user instructions on how to enter their answers. */
         System.out.println("\nEnter your answers in this format:");
         System.out.println("Person,Color,Pet; Person,Color,Pet; Person,Color,Pet");
-
         cluesDisplayed = true;
     }
-
     @Override
+    /**
+     * Overrides puzzle's checkAnswer method.
+     * @param answer (String) - the answer the user inputs.
+     * @returns Boolean - true or false for the solved variable. 
+     * @throws Exception - Any input that is invalid.
+     * @author Charlie Sanchez
+     */
     public Boolean checkAnswer(String answer) {
         try {
-
             if (answer == null || answer.trim().isEmpty()) {
                 setSolved(false);
                 return false;
             }
-
             String[] guesses = answer.split(";");
             /* check if the person entered three sets of guesses. */
             if (guesses.length != 3) {
                 setSolved(false);
                 return false;
             }
-
             /* track which answers have been matched in a boolean list */
             boolean[] matched = new boolean[3];
-
             for (int i = 0; i < guesses.length; i++) {
                 /* separate the guessed name, color, and pet in each set. */
                 String[] attributes = guesses[i].split(",");
@@ -153,11 +157,9 @@ public class LogicGrid extends Puzzle implements Hintable {
                     setSolved(false);
                     return false;
                 }
-
                 /* remove spaces around each attribute */
                 String guessedAnswer = attributes[0].trim() + "," + attributes[1].trim() + "," + attributes[2].trim();
                 boolean found = false;
-
                 /* check the three attributes and ignore uppercase. Return false if they do not equal. */
                 for (int j = 0; j < correctAnswers.length; j++) {
                     if (!matched[j] && guessedAnswer.equalsIgnoreCase(correctAnswers[j])) {
@@ -166,17 +168,14 @@ public class LogicGrid extends Puzzle implements Hintable {
                         break;
                     }
                 }
-
                 if (!found) {
                     setSolved(false);
                     return false;
                 }
             }
-
             /* if all attributes match, return true. */
                 setSolved(true);
                 return true;
-
         } catch (Exception e) {
             System.out.println("Invalid input. Please try again.");
             setSolved(false);
@@ -184,6 +183,11 @@ public class LogicGrid extends Puzzle implements Hintable {
         }
     }
     @Override
+    /**
+     * Overrides the hintable getHint method.
+     * @returns String - The hint. 
+     * @author Charlie Sanchez
+     */
     public String getHint() {
     return "Make sure you follow the format exactly. Don't be afraid to try multiple times.";
 }
