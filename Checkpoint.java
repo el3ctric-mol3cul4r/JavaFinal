@@ -20,7 +20,8 @@ public class Checkpoint {
      * Writes the user's name and checkpoint into the file.
      * @param username (String) - The user's name that they give in GameRunner.
      * @param checkpoint (int) - The checkpoint number the user leaves off on after a game.
-     * @throws 
+     * @throws IOException - Used when file is not found or operation fails.
+     * @throws InvalidCheckpointException - Used if the user changes their checkpoint to an invalid number.
      * @author Charlie Sanchez, Alex Frieders
      */
     public static void saveCheckpoint(String username, int checkpoint)
