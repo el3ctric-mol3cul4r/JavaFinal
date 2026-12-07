@@ -77,6 +77,7 @@ public class GameRunner {
                     collectedItems.clear();
                     startGame();
                     break;
+
                 case "2": 
                     try {
                         checkpoint = Checkpoint.loadCheckpoint(userName);
@@ -96,8 +97,11 @@ public class GameRunner {
 
                     } catch (IOException e) {
                         System.out.println("Couldn't find your game.");
+                    } catch (InvalidCheckpointException e) {
+                        System.out.println("Invalid Checkpoint. " + e.getMessage());
                     }
                     break;
+
                 case "3": 
                     System.out.println("Hope to see you sometime soon.");
                     Playing = false;
@@ -186,6 +190,8 @@ public class GameRunner {
                 Checkpoint.saveCheckpoint(userName, checkpoint);
             } catch (IOException e) {
                 System.out.println("Could not save your progress.");
+            } catch (InvalidCheckpointException e) {
+                System.out.println("Invalid Checkpoint. " + e.getMessage());
             }
 
             /* add the items to arrayList as more are collected. */
