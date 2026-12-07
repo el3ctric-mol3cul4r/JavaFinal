@@ -17,15 +17,18 @@ public class Checkpoint {
     static final String fileName = "users.txt";
 
     /**
-     * Creates and displays a 15-minute timer.
-     * @param 
-     * @return
-     * @throws
+     * Writes the user's name and checkpoint into the file.
+     * @param username (String) - The user's name that they give in GameRunner.
+     * @param checkpoint (int) - The checkpoint number the user leaves off on after a game.
+     * @throws 
      * @author Charlie Sanchez, Alex Frieders
-     * Chat-GPT helped me with the timer that starts and runs during the game. 
      */
     public static void saveCheckpoint(String username, int checkpoint)
-            throws IOException {
+        throws IOException, InvalidCheckpointException {
+
+        if (checkpoint < 0 || checkpoint > 5) {
+            throw new InvalidCheckpointException("Checkpoint must be between 0 and 5.");
+        }
 
         File file = new File(fileName);
         ArrayList<String> saves = new ArrayList<>();
