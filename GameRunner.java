@@ -41,7 +41,7 @@ public class GameRunner {
 
     /* create the array of items given to the user as rewards */
     static Items[] rewards = {
-        new Items("Banana", 1),
+        new Items("Bananas", 1),
         new Items("Gun", 2),
         new Items("Knife", 3),
         new Items("Machete", 4),
