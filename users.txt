@@ -6,3 +6,4 @@ QuitTest,1,99
 TestSave,1,394
 SaveTest,1,405
 Tester,1,406
+EvilChar,2,402

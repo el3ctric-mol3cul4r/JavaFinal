@@ -28,6 +28,11 @@ public class GameHelper {
             puzzle.displayProgress(); 
             System.out.print("Enter your answer: ");
             String answer = GameRunner.getInput();
+            if (answer.equalsIgnoreCase("hint")) {
+                System.out.println(puzzle.getHint());
+            continue;
+}
+
             boolean correct = puzzle.checkAnswer(answer);
             /* AI help to print hangman-specific feedback. */
             if (puzzle instanceof Hangman) {

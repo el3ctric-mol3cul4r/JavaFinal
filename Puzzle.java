@@ -9,7 +9,7 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
  * Puzzle: Abstract class that holds common attributes/methods of puzzles. Cannot be instantiated on its own.
  * @author Charlie Sanchez
  */
-public abstract class Puzzle {
+public abstract class Puzzle implements Hintable {
     private String name;
     private String instructions;
     protected Boolean solved;
