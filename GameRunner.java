@@ -177,7 +177,6 @@ public class GameRunner {
                 }
             
             if (!solved) {
-                Story.printEnding();
                 return;
             }
 
@@ -231,7 +230,7 @@ public class GameRunner {
                 String guess = sc.nextLine().trim();
 
                 if (guess.equals(escapeCode)) {
-                    System.out.println("Congrats, you have escaped!");
+                    Story.printEnding();
                     return;
                 } else {
                     System.out.println("Sorry, that is incorrect. Try again.");
