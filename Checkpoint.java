@@ -70,7 +70,7 @@ public class Checkpoint {
     }
 
     public static int loadCheckpoint(String username)
-            throws IOException {
+            throws IOException, InvalidCheckpointException {
 
         File file = new File(fileName);
 
@@ -86,8 +86,13 @@ public class Checkpoint {
             String[] data = line.split(",", 2);
 
             if (data[0].equalsIgnoreCase(username)) {
+                int savedCheckpoint = Integer.parseInt(data[1]);
                 reader.close();
-                return Integer.parseInt(data[1]);
+
+                if (savedCheckpoint < 0 || savedCheckpoint > 5) {
+                    throw new InvalidCheckpointException("Your checkpoint is invalid.");
+                }
+                return savedCheckpoint;
             }
         }
 
