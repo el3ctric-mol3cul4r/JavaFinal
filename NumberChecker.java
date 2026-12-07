@@ -150,8 +150,6 @@ public class NumberChecker extends Puzzle implements Hintable{
             }
         }
         System.out.println("\nCongratulations! You've guessed the number " + fourDigitString + " in " + attempts + " attempts.");
-        Checkpoint.saveProgress(userName, 1);
-        System.out.println("Saved progress for " + userName + ".");
     }
      @Override
     public String getHint() {

@@ -5,96 +5,78 @@ our group’s, and only our group’s, work. Charlie Sanchez, Treyvon Pearson, A
 12/1/26
 */
 
-/**
- * Puzzle: Abstract class that holds common attributes/methods of puzzles. Cannot be instantiated on its own.
- * @author Alex Frieders
- */
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
 
 public class Checkpoint {
-    /**
-     * Checks whether a username is already saved and adds it to the user file if it is new.
-     *
-     * @param userName the username to check or save
-     */
-    public static void checkUser(String userName) {
-        /* The CheckUser method checks if a user already exists in the users.txt file.
-        It receives the username as a parameter from the GameRunner class, and then
-        runs a series of operations to verify the user's existence, or nonexistence.*/
-        File file = new File("users.txt");
-        boolean alreadyExists = false;
 
-        try {
-            if (file.exists()) {
-                Scanner scanner = new Scanner(file);
-                while (scanner.hasNextLine()) {
-                    String line = scanner.nextLine();
-                    int separator = line.indexOf('\t');
-                    String savedUserName = separator >= 0 ? line.substring(0, separator) : line;
-                    if (savedUserName.equalsIgnoreCase(userName)) {
-                        alreadyExists = true;
-                        break;
-                    }
-                }
-                scanner.close();
-            }
+    static final String fileName = "checkpoints.txt";
 
-            if (alreadyExists) {
-                System.out.println("User '" + userName + "' already exists in users.txt.");
-            } else {
-                FileWriter writer = new FileWriter(file, true);
-                writer.write(userName + "\n");
-                writer.close();
-                System.out.println("Saved user: " + userName);
-            }
-        } catch (Exception e) {
-            System.out.println("An error occurred: " + e.getMessage());
-        }
-    }
+    public static void saveCheckpoint(String username, int checkpoint)
+            throws IOException {
 
-    /**
-     * Saves a user's progress, updating their existing record or adding a new one.
-     *
-     * @param userName the username whose progress is being saved
-     * @param progress the progress value to save
-     * @throws IOException if the user file cannot be read or written
-     */
-    public static void saveProgress(String userName, int progress) throws IOException {
-        File file = new File("users.txt");
-        List<String> lines = new ArrayList<>();
-        boolean userFound = false;
+        File file = new File(fileName);
+        ArrayList<String> saves = new ArrayList<>();
 
         if (file.exists()) {
-            try (Scanner scanner = new Scanner(file)) {
-                while (scanner.hasNextLine()) {
-                    String line = scanner.nextLine();
-                    int separator = line.indexOf('\t');
-                    String savedUserName = separator >= 0 ? line.substring(0, separator) : line;
-                    if (savedUserName.equalsIgnoreCase(userName)) {
-                        if (!userFound) {
-                            lines.add(savedUserName + "\t" + progress);
-                            userFound = true;
-                        }
-                    } else {
-                        lines.add(line);
-                    }
-                }
+            BufferedReader reader = new BufferedReader(new FileReader(file));
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                saves.add(line);
+            }
+
+            reader.close();
+        }
+
+        boolean found = false;
+
+        for (int i = 0; i < saves.size(); i++) {
+            String[] data = saves.get(i).split(",", 2);
+
+            if (data[0].equalsIgnoreCase(username)) {
+                saves.set(i, username + "," + checkpoint);
+                found = true;
+                break;
             }
         }
 
-        if (!userFound) {
-            lines.add(userName + "\t" + progress);
+        if (!found) {
+            saves.add(username + "," + checkpoint);
         }
 
-        try (FileWriter writer = new FileWriter(file, false)) {
-            for (String line : lines) {
-                writer.write(line + System.lineSeparator());
+        PrintWriter writer = new PrintWriter(new FileWriter(file));
+
+        for (String save : saves) {
+            writer.println(save);
+        }
+
+        writer.close();
+    }
+
+    public static int loadCheckpoint(String username)
+            throws IOException {
+
+        File file = new File(fileName);
+
+        if (!file.exists()) {
+            return 0;
+        }
+
+        BufferedReader reader = new BufferedReader(new FileReader(file));
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            String[] data = line.split(",", 2);
+
+            if (data[0].equalsIgnoreCase(username)) {
+                reader.close();
+                return Integer.parseInt(data[1]);
             }
         }
+
+        reader.close();
+        return 0;
     }
 }

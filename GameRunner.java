@@ -60,7 +60,7 @@ public class GameRunner {
 
     public static void main(String[] args) {
         System.out.println("Welcome to the Murderous Puzzles Escape Room. What is your name?");
-        /* put in the stuff checking for a user here */
+        getUserName();
         boolean Playing = true; 
 
         while(Playing) {
@@ -75,11 +75,29 @@ public class GameRunner {
             switch(menuChoice) {
                 case "1": 
                     checkpoint = 0;
+                    collectedItems.clear();
                     startGame();
                     break;
                 case "2": 
-                    /* get checkpoint from checkpoint class */
-                    startGame();
+                    try {
+                        checkpoint = Checkpoint.loadCheckpoint(userName);
+
+                        System.out.println("Welcome back, " + userName + "!");
+                        System.out.println("Loading checkpoint: " + checkpoint);
+                        
+                        /* reinstate items */
+                        collectedItems.clear();
+                        for (Items item : rewards) {
+                            if (item.getItemPuzzleLevel() <= checkpoint) {
+                                collectedItems.add(item);
+                            }
+                        }
+          
+                        startGame();
+
+                    } catch (IOException e) {
+                        System.out.println("Couldn't find your game.");
+                    }
                     break;
                 case "3": 
                     System.out.println("Hope to see you sometime soon.");
@@ -153,7 +171,13 @@ public class GameRunner {
             checkpoint = i + 1;
             /* display the remaining time */
             displayTimer();
-            /* save progress method here */
+            
+            // Save the player's progress
+            try {
+                Checkpoint.saveCheckpoint(userName, checkpoint);
+            } catch (IOException e) {
+                System.out.println("Could not save your progress.");
+            }
 
             /* add the items to arrayList as more are collected. */
             for (Items item : rewards) {
