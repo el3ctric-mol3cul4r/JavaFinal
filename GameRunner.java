@@ -243,7 +243,8 @@ public class GameRunner {
         
         /**
         * This simply prints out the gameOver message, which is called if time runs out.
-        * @author Charlie Sanchez
+        * ONLY PRINTS OUT AFTER A GAME. DOES NOT PRINT OUT IN THE MIDDLE OF ONE.
+        * @author Charlie Sanchez, Alex Kaulfuss
         */
         public static void gameOver() {
         Story.printOutOfTime();
