@@ -8,7 +8,7 @@ Group: Alex Frieders, Treyvon Pearson, Alex Kaulfuss, Charlie Sanchez
   - Number Check
   - Hangman
   - Logic Grid
-  - Mathmatics
+  - Mathematics
   - Knights and Knaves
 at the end of each puzzle an item is given which contains a clue to the final escape code. 
 ## Use Documentation -- How to Play:
@@ -27,7 +27,7 @@ To play the game Download or clone the GitHub repository
 ## Project Architecture
    - The project itself uses object-oriented programming across multiple files. An abstract class and interface is also          used in the program to organize the puzzles and their functionality.
    - The interface is used to add hints for puzzles
-   - A method called checkAnswer(String answer); is made in the abstract puzzle class. All subclasses that is a subclass of    puzzle uses it; each puzzle has it's own implementation regarding the puzzle's specific neeeds. 
+   - A method called checkAnswer(String answer); is made in the abstract puzzle class. All subclasses that is a subclass of    puzzle uses it; each puzzle has it's own implementation regarding the puzzle's specific needs. 
 ## Classes 
   - GameRunner -- the main class of the game handles game progression
   - GameHelper -- helps with gameplay and puzzle management
