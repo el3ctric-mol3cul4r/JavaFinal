@@ -143,29 +143,37 @@ public class GameRunner {
                     solved = GameHelper.runPuzzle(numberChecker);
                     break;
                 case 1: 
+                    Story.printFirstRoomWin();
+                    Story.printHangmanPrompt();
                     Hangman hangman = new Hangman();
                     solved = GameHelper.runPuzzle(hangman);
                     break;
                 case 2: 
+                    Story.printHangmanWin();
+                    Story.printLogicGridRoom();
                     LogicGrid logicGrid = new LogicGrid(
                         "Logic Grid",
                         "Match each person with their correct color and pet.");
                     solved = GameHelper.runPuzzle(logicGrid);
                     break;
                 case 3: 
+                Story.printLogicGridWin();
+                Story.printMathRoom();
                     Mathmatics mathematics = new Mathmatics(
                         "Mathematics", 
                         "Correctly solve the questions.");
                     solved = GameHelper.runPuzzle(mathematics);
                     break;
                 case 4: 
+                    Story.printTrollRiddle();
                     KnightsAndKnaves knaves = new KnightsAndKnaves();
                     solved = GameHelper.runPuzzle(knaves);
+                    Story.printTrollWin();
                     break;
                 }
             
             if (!solved) {
-                gameOver();
+                Story.printEnding();
                 return;
             }
 
@@ -232,7 +240,7 @@ public class GameRunner {
         * @author Charlie Sanchez
         */
         public static void gameOver() {
-            System.out.println("You failed to escape. Good luck making it out alive.");
-        }
+        Story.printOutOfTime();
+    }
     }
 

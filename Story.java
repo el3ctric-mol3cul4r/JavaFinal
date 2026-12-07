@@ -76,12 +76,11 @@ public class Story {
 
     // --- Final Endings ---
     
-    public static void printEnding(boolean success, int attempt) {
-        if (success) {
+    public static void printEnding() {
             System.out.println("Correct! Good deduction skills. The doors unlock, and your best friend is on the other side.");
             System.out.println("You run to them and hug them, and a chest falls from an upper window. …It’s filled with cash.");
-        } else {
-            System.out.println("You run out of time. Boom! The doors unlock, but you sink to the ground. Your best friend is dead.");
+    }
+    public static void printOutOfTime() {
+        System.out.println("You run out of time. Boom! The doors unlock, but you sink to the ground. Your best friend is dead.");       
         }
     }
-}
