@@ -22,8 +22,22 @@ public class GameRunner {
      * @author Charlie Sanchez, GPT-6
      * Chat-GPT helped me with the timer that starts and runs during the game. 
      */
-    static final int runTime = 15 * 60;
+    static final int runTime = 5 * 60;
     static long startTime;
+    
+    /**
+     * Displays the timer at every checkpoint/after every game.
+     * @author Charlie Sanchez, GPT-6
+     * As mentioned, Chat-GPT helped me with the timer.
+     */
+    public static void displayTimer() {
+        long elapsed = (System.currentTimeMillis() - startTime) / 1000;
+        long remaining = runTime - elapsed;
+        long minutes = remaining / 60;
+        long seconds = remaining % 60;
+        
+        System.out.printf("Time remaining: %02d:%02d%n", minutes, seconds);
+    }
 
     /* create the array of items given to the user as rewards */
     static Items[] rewards = {
@@ -137,6 +151,8 @@ public class GameRunner {
             }
 
             checkpoint = i + 1;
+            /* display the remaining time */
+            displayTimer();
             /* save progress method here */
 
             /* add the items to arrayList as more are collected. */
