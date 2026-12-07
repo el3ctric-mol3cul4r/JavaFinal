@@ -54,10 +54,9 @@ public class Checkpoint {
         boolean found = false;
         /* loops through the saves arraylist. */
         for (int i = 0; i < saves.size(); i++) {
-            /* splits each line into two parts. 
-            data[0] is username and data[1] is checkpoint. */
-            String[] data = saves.get(i).split(",", 2);
-            
+            /* splits each line into three parts. 
+            data[0] is username, data[1] is checkpoint, data[2] is time. */
+            String[] data = saves.get(i).split(",");
             /* if the username on the line matches the username given, */
             if (data[0].equalsIgnoreCase(username)) {
                 /* overwrite the user's new checkpoint */
@@ -105,9 +104,9 @@ public class Checkpoint {
         String line;
         /* reads lines until there are no more lines to read. AI was used for this line.*/
         while ((line = reader.readLine()) != null) {
-            /* splits each line into two parts. 
-            data[0] is username and data[1] is checkpoint. */
-            String[] data = line.split(",", 2);
+            /* splits each line into three parts. 
+            data[0] is username, data[1] is checkpoint, data[2] is time. */
+            String[] data = line.split(",");
             /* checks if the username matches. */
             if (data[0].equalsIgnoreCase(username)) {
                 /* converts the savedCheckpoint in the file to an integer. */
@@ -156,7 +155,7 @@ public class Checkpoint {
                     return 420;
                 }
                 /* convert the same time into an integer. */
-                return Integer.parseInt(data[2]);
+                return Integer.parseInt(data[2].trim());
             }
         }
         reader.close();

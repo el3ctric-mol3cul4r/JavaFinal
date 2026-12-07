@@ -17,9 +17,10 @@ public class GameRunner {
     static final String escapeCode = "73574";
     static String userName;
     static String input;
+    static boolean gameInProgress = false;
 
     /**
-     * Creates and displays a 15-minute timer.
+     * Creates and displays a 7-minute timer.
      * @author Charlie Sanchez, GPT-6
      * Chat-GPT helped me with the timer that starts and runs during the game. 
      */
@@ -62,7 +63,9 @@ public class GameRunner {
     public static String getInput() {
         input = sc.nextLine().trim();
         if (input.equalsIgnoreCase("quit")) {
-            System.out.println("Oh. We'll save your progress..");
+            if (gameInProgress) {
+                System.out.println("Oh. We'll save your progress..");
+            }
             try {
                 saveCurrentProgress();
             } catch (IOException | InvalidCheckpointException e) {
@@ -75,6 +78,23 @@ public class GameRunner {
         
         return input;
     }
+    
+    /**
+     * Saves the current progress using checkpoint when the game is quit.
+     * @throws IOException - Used when file is not found or operation fails.
+     * @throws InvalidCheckpointException - Used if the user changes their checkpoint to an invalid number.
+     * @author Charlie Sanchez
+     */
+    public static void saveCurrentProgress()
+        throws IOException, InvalidCheckpointException {
+        /* update the remaining time to write it to the file.*/
+        remainingTime = getRemainingTime();
+        /* restart the starting time. */
+        startTime = System.currentTimeMillis();
+        /* save the username, checkpoint, and remaining time. */
+        Checkpoint.saveCheckpoint(userName, checkpoint, remainingTime);
+    }
+
 
     /* create the array of items given to the user as rewards */
     static Items[] rewards = {
@@ -106,11 +126,12 @@ public class GameRunner {
             System.out.println("3. Quit Game");
             
             System.out.print("Choose a menu option: ");
-            String menuChoice = sc.nextLine().trim();
+            String menuChoice = getInput();
 
             switch(menuChoice) {
                 case "1": 
                     checkpoint = 0;
+                    remainingTime = runTime;
                     collectedItems.clear();
                     startGame();
                     break;
@@ -118,7 +139,8 @@ public class GameRunner {
                 case "2": 
                     try {
                         checkpoint = Checkpoint.loadCheckpoint(userName);
-
+                        /* restore the remainingTime using checkpoint.*/
+                        remainingTime = Checkpoint.loadTimeRemaining(userName);
                         System.out.println("Welcome back, " + userName + "!");
                         System.out.println("Loading checkpoint: " + checkpoint);
                         
@@ -155,7 +177,7 @@ public class GameRunner {
         */
         public static void getUserName() {
             System.out.println("Enter your username, or type 'quit' to exit: ");
-            userName = sc.nextLine().trim();
+            userName = getInput();
         }
         
         /**
@@ -167,7 +189,7 @@ public class GameRunner {
         public static void startGame() {
             System.out.println("The escape room starts now!");
             startTime = System.currentTimeMillis();
-
+            gameInProgress = true;
 
             for (int i = checkpoint; i < totalPuzzles; i++) {
                 if (timeIsUp()) {
@@ -214,20 +236,18 @@ public class GameRunner {
                 }
             
             if (!solved) {
+                gameOver();
+                gameInProgress = false;
                 return;
             }
 
             checkpoint = i + 1;
-            /* display the remaining time */
-            displayTimer();
-            
-            // Save the player's progress
             try {
-                Checkpoint.saveCheckpoint(userName, checkpoint);
-            } catch (IOException e) {
-                System.out.println("Could not save your progress.");
-            } catch (InvalidCheckpointException e) {
-                System.out.println("Invalid Checkpoint. " + e.getMessage());
+                saveCurrentProgress();
+                /* display the remaining time */
+                displayTimer();
+            } catch (IOException | InvalidCheckpointException e) {
+                System.out.println("Could not save your progress...");
             }
 
             /* add the items to arrayList as more are collected. */
@@ -263,7 +283,7 @@ public class GameRunner {
 
             while(!timeIsUp()) {
                 System.out.println("Escape code ");
-                String guess = sc.nextLine().trim();
+                String guess = getInput();
 
                 if (guess.equals(escapeCode)) {
                     Story.printEnding();

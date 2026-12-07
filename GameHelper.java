@@ -32,7 +32,7 @@ public class GameHelper {
             puzzle.displayProgress(); 
 
             System.out.print("Enter your answer: ");
-            String answer = GameRunner.sc.nextLine().trim();
+            String answer = GameRunner.getInput();
 
             boolean correct = puzzle.checkAnswer(answer);
             
