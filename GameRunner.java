@@ -130,7 +130,6 @@ public class GameRunner {
         public static void startGame() {
             System.out.println("The escape room starts now!");
             startTime = System.currentTimeMillis();
-            Story.printIntro();
 
 
             for (int i = checkpoint; i < totalPuzzles; i++) {
@@ -143,6 +142,7 @@ public class GameRunner {
 
             switch(i) {
                 case 0: 
+                    Story.printIntro();
                     NumberChecker numberChecker = new NumberChecker();
                     solved = GameHelper.runPuzzle(numberChecker);
                     break;
